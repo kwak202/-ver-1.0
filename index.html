@@ -146,7 +146,6 @@
       font-weight: 500;
     }
 
-    /* 모바일 가로 스크롤 섹션 메뉴 */
     .mobile-subnav {
       display: none;
       overflow-x: auto;
@@ -192,7 +191,6 @@
       width: 100%;
     }
 
-    /* 첫 페이지 언어 선택 배너 */
     .lang-portal {
       margin-top: 24px;
       padding: 14px 20px;
@@ -233,9 +231,7 @@
       transition: all 0.15s;
     }
 
-    .portal-btn:hover {
-      border-color: var(--ink);
-    }
+    .portal-btn:hover { border-color: var(--ink); }
 
     .portal-btn.active {
       background: var(--ink);
@@ -257,6 +253,51 @@
       gap: 24px;
       margin-bottom: 32px;
     }
+
+    .prof-identity {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* 시작화면 프로필 사진 프레임 */
+    .prof-photo-frame {
+      width: 116px;
+      height: 144px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 5px;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .prof-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .prof-photo-fallback {
+      width: 100%;
+      height: 100%;
+      background: var(--surface-warm);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      color: var(--ink-light);
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .prof-photo-frame.no-img img { display: none; }
+    .prof-photo-frame.no-img .prof-photo-fallback { display: flex; }
 
     .prof-kicker {
       font-size: 14px;
@@ -571,6 +612,63 @@
 
     .pub-row:hover { background: var(--surface-warm); }
 
+    /* 도서 목록 전용 행 (작은 책 표지 썸네일 포함) */
+    .book-row {
+      display: grid;
+      grid-template-columns: 38px 76px 40px 68px 1fr 200px;
+      gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      font-size: 14px;
+      transition: background 0.12s;
+    }
+
+    .book-row:hover { background: var(--surface-warm); }
+
+    .book-thumb {
+      width: 38px;
+      height: 54px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .book-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F7F5F0 0%, #ECE8DF 100%);
+      border-left: 3px solid var(--line);
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--ink-light);
+      letter-spacing: 0.03em;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .book-thumb-placeholder.authored {
+      border-left-color: var(--muji-red);
+      color: var(--muji-red);
+      background: linear-gradient(135deg, #FDF8F8 0%, #F5EAE8 100%);
+    }
+
     .pub-num {
       font-family: var(--mono);
       font-size: 12.5px;
@@ -654,9 +752,7 @@
       transition: background 0.12s;
     }
 
-    .board-row:hover {
-      background: var(--surface-warm);
-    }
+    .board-row:hover { background: var(--surface-warm); }
 
     .board-title {
       font-weight: 500;
@@ -682,9 +778,7 @@
       text-align: right;
     }
 
-    .board-row:hover .board-action {
-      color: var(--muji-red);
-    }
+    .board-row:hover .board-action { color: var(--muji-red); }
 
     .archive-guide {
       margin-top: 12px;
@@ -708,9 +802,7 @@
       padding: 20px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: var(--surface);
@@ -757,9 +849,7 @@
       flex-shrink: 0;
     }
 
-    .modal-close:hover {
-      border-color: var(--ink);
-    }
+    .modal-close:hover { border-color: var(--ink); }
 
     .modal-body {
       padding: 24px 26px;
@@ -931,7 +1021,6 @@
       color: var(--ink-light);
     }
 
-    /* 태블릿·모바일 공통 반응형 */
     @media (max-width: 820px) {
       .pub-row, .board-row {
         display: flex;
@@ -939,6 +1028,13 @@
         align-items: center;
         gap: 6px 10px;
         padding: 16px 14px;
+      }
+      .book-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+        padding: 14px;
       }
       .pub-title, .board-title-wrap {
         width: 100%;
@@ -987,6 +1083,11 @@
 
       .hero { padding: 32px 0 44px; }
       .hero-top { gap: 18px; margin-bottom: 24px; }
+      .prof-identity { gap: 16px; }
+      .prof-photo-frame {
+        width: 92px;
+        height: 114px;
+      }
       .hero-stats {
         width: 100%;
         justify-content: space-between;
@@ -1084,7 +1185,6 @@
         </div>
       </div>
     </div>
-    <!-- 스마트폰 전용 가로 스와이프 내비게이션 -->
     <nav class="mobile-subnav" aria-label="Mobile Section Navigation">
       <ul class="mobile-subnav-list">
         <li><a href="#about" id="mnav-about">소개·약력</a></li>
@@ -1099,7 +1199,6 @@
   </header>
 
   <main class="container" id="top">
-    <!-- 첫 페이지 언어 선택 포털 바 -->
     <div class="lang-portal">
       <span class="lang-portal-label">LANGUAGE / 언어 선택 / 言語選択</span>
       <div class="lang-portal-links">
@@ -1111,10 +1210,20 @@
 
     <div class="hero">
       <div class="hero-top">
-        <div>
-          <span class="prof-kicker" id="prof-kicker">명지대학교 인문대학 일어일문학과 교수</span>
-          <h1 class="prof-name" id="prof-name">곽 형 덕</h1>
-          <div class="prof-name-en" id="prof-name-sub">Kwak, HyoungDuck · Ph.D. in Literature</div>
+        <div class="prof-identity">
+          <!-- GitHub 저장소 루트에 profile.jpg 업로드 시 자동 표시 -->
+          <div class="prof-photo-frame" id="prof-photo-frame">
+            <img src="profile.jpg" alt="곽형덕 교수 프로필 사진" onerror="this.parentElement.classList.add('no-img')" />
+            <div class="prof-photo-fallback">
+              <span>PHOTO</span>
+              <span style="font-size:9px; margin-top:2px;">profile.jpg</span>
+            </div>
+          </div>
+          <div>
+            <span class="prof-kicker" id="prof-kicker">명지대학교 인문대학 일어일문학과 교수</span>
+            <h1 class="prof-name" id="prof-name">곽 형 덕</h1>
+            <div class="prof-name-en" id="prof-name-sub">Kwak, HyoungDuck · Ph.D. in Literature</div>
+          </div>
         </div>
 
         <div class="hero-stats">
@@ -1261,7 +1370,6 @@
       <div class="pub-table" id="conf-list"></div>
     </section>
 
-    <!-- 06 연구/저술/비평 아카이빙 게시판 (GitHub Issues 연동) -->
     <section id="archive">
       <div class="sec-head">
         <h2 class="sec-title" id="sec06-title"><span>06</span>연구/저술/비평 아카이빙</h2>
@@ -1335,7 +1443,6 @@
     </section>
   </main>
 
-  <!-- 아카이빙 게시글 열람 모달 -->
   <div class="modal-backdrop" id="archive-modal" onclick="if(event.target === this) closeArchiveModal()">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
@@ -1640,7 +1747,7 @@
 
     const careerData = [
       {
-        date: { ko: "현재 재직", en: "Current", ja: "現職" },
+        date: { ko: "2018~현재", en: "2018–Present", ja: "2018〜現在" },
         ko: { main: "명지대학교 인문대학 일어일문학과 교수", sub: "일본근현대문학·일본애니메이션·식민지문학 강의 및 연구" },
         en: { main: "Professor, Dept. of Japanese Language & Literature, Myongji University", sub: "Teaching & Research in Modern Japanese Lit., Animation & Colonial Lit." },
         ja: { main: "明知大学校 人文大学 日語日文学科 教授", sub: "日本近現代文学・日本アニメーション・植民地文学の講義および研究" }
@@ -1725,46 +1832,46 @@
       }
     ];
 
-    // 1. 저역서 전체 38편
+    // 1. 저역서 전체 38편 (cover 항목에 책 표지 이미지 경로/URL을 넣으면 작은 표지가 표시됩니다)
     const books = [
-      { year: "2026.09", type: "역서", title: { ko: "인간 판박이", en: "Human Facsimile (Trans.)", ja: "人間そっくり（韓国語訳）" }, pub: "현대문학" },
-      { year: "2026.04", type: "저서", title: { ko: "Korejska diaspora in Književnost (공저)", en: "Korejska diaspora in Književnost (Co-authored)", ja: "Korejska diaspora in Književnost（共著）" }, pub: "Univerza v Ljubljani" },
-      { year: "2026.04", type: "역서", title: { ko: "고질라가 오는 밤에 - '사고를 재촉하는 괴수'의 현대사", en: "On the Night Godzilla Comes (Trans.)", ja: "ゴジラが来る夜に（韓国語訳）" }, pub: "소명출판" },
-      { year: "2025.12", type: "역서", title: { ko: "낙하산 병사의 선물", en: "The Paratrooper's Gift (Trans.)", ja: "落下傘兵の贈り物（韓国語訳）" }, pub: "소명출판" },
-      { year: "2024.06", type: "역서", title: { ko: "배면의 지도", en: "Map of the Reverse Side (Trans.)", ja: "背面の地図（韓国語訳）" }, pub: "소명출판" },
-      { year: "2024.04", type: "저서", title: { ko: "마타요시 에이키의 문학세계 (일본어 원서, 공저)", en: "The Literary World of Matayoshi Eiki (Co-authored, in Japanese)", ja: "又吉栄喜の文学世界（共著）" }, pub: "코르사크 (Korsak)" },
-      { year: "2024.04", type: "저서", title: { ko: "오무라 마스오와 한국문학", en: "Omura Masuo and Korean Literature", ja: "大村益夫と韓国文学" }, pub: "소명출판" },
-      { year: "2023.12", type: "저서", title: { ko: "재일디아스포라와 글로컬리즘 4 (공저)", en: "Zainichi Diaspora and Glocalism 4 (Co-authored)", ja: "在日ディアスポラとグローカリズム4（共著）" }, pub: "보고사" },
-      { year: "2023.10", type: "저서", title: { ko: "포스트제국의 심상공간과 문학 (공저)", en: "Post-Imperial Imaginary Spaces and Literature (Co-authored)", ja: "ポスト帝国の心象空間と文学（共著）" }, pub: "소명출판" },
-      { year: "2022.07", type: "역서", title: { ko: "일본풍토기", en: "Japanese Fudoki (Trans.)", ja: "日本風土記（韓国語訳）" }, pub: "소명출판" },
-      { year: "2022.03", type: "저서", title: { ko: "전후 오키나와문학과 동아시아 (공저)", en: "Postwar Okinawan Literature and East Asia (Co-authored)", ja: "戦後沖縄文学と東アジア（共著）" }, pub: "소명출판" },
-      { year: "2021.08", type: "저서", title: { ko: "마이너리티 아이콘 - 재일조선인 사건의 표상과 전유 (공저)", en: "Minority Icons: Representation and Appropriation of Zainichi Incidents (Co-authored)", ja: "マイノリティ・アイコン―在日朝鮮人事件の表象と専有（共著）" }, pub: "역락" },
-      { year: "2020.08", type: "저서", title: { ko: "탈유럽의 세계문학론", en: "De-Europeanized Theory of World Literature", ja: "脱ヨーロッパの世界文学論" }, pub: "글누림" },
-      { year: "2020.04", type: "저서", title: { ko: "김시종, 재일의 중력과 지평의 사상", en: "Kim Si-jong: Gravity of Zainichi and Thought of the Horizon", ja: "金時鍾、在日の重力と地平の思想" }, pub: "보고사" },
-      { year: "2020.02", type: "역서", title: { ko: "오키나와문학 선집", en: "Anthology of Okinawan Literature (Trans.)", ja: "沖縄文学選集（韓国語訳）" }, pub: "소명출판" },
-      { year: "2019.05", type: "역서", title: { ko: "무지개 새", en: "Rainbow Bird (Trans.)", ja: "虹の鳥（韓国語訳）" }, pub: "도서출판 아시아" },
-      { year: "2019.03", type: "역서", title: { ko: "대동아문학자대회 회의록", en: "Proceedings of the Greater East Asia Writers' Congress (Trans.)", ja: "大東亜文学者大会会議録（韓国語訳）" }, pub: "소명출판" },
-      { year: "2019.01", type: "역서", title: { ko: "돼지의 보복 (마타요시 에이키 지음)", en: "The Pig's Retribution by Matayoshi Eiki (Trans.)", ja: "豚の報い（又吉栄喜著、韓国語訳）" }, pub: "창비" },
-      { year: "2019.01", type: "역서", title: { ko: "한국문학의 동아시아적 지평 (오무라 마스오 지음, 초판 2쇄)", en: "East Asian Horizons of Korean Literature by Omura Masuo (Trans., 2nd printing)", ja: "韓国文学の東アジア的地平（大村益夫著、韓国語訳・初版2刷）" }, pub: "소명출판" },
-      { year: "2019.01", type: "역서", title: { ko: "김시종 시집 지평선 (2018 세종도서 교양부문 선정)", en: "Horizon: Selected Poems of Kim Si-jong (Trans., 2018 Sejong Book)", ja: "金時鍾詩集 地平線（韓国語訳・2018世宗図書選定）" }, pub: "소명출판" },
-      { year: "2018.09", type: "역서", title: { ko: "다시 한국행 (김석범 지음, 비매품)", en: "To Korea Again by Kim Sok-pom (Trans.)", ja: "再び韓国へ（金石範著、韓国語訳）" }, pub: "이호철통일로문학상 운영위원회" },
-      { year: "2018", type: "저서", title: { ko: "일본 전후문학과 마이너리티문학의 단층 (공저)", en: "Postwar Japanese Literature and Fault Lines of Minority Literature (Co-authored)", ja: "日本戦後文学とマイノリティ文学の断層（共著）" }, pub: "보고사" },
-      { year: "2018", type: "저서", title: { ko: "세계문학은 한국문학의 거울인가 (공저)", en: "Is World Literature a Mirror of Korean Literature? (Co-authored)", ja: "世界文学は韓国文学の鏡か（共著）" }, pub: "섬앤섬" },
-      { year: "2018", type: "역서", title: { ko: "지평선 : 김시종 시집", en: "Horizon: Poetry Collection of Kim Si-jong (Trans.)", ja: "地平線：金時鍾詩集（韓国語訳）" }, pub: "소명출판" },
-      { year: "2017", type: "저서", title: { ko: "새로운 세계문학 속으로 (공저)", en: "Into a New World Literature (Co-authored)", ja: "新しい世界文学の中へ（共著）" }, pub: "보고사" },
-      { year: "2017", type: "저서", title: { ko: "김사량과 일제 말 식민지문학 (대한민국학술원 우수학술도서)", en: "Kim Sa-ryang and Late Colonial Literature (NAS Outstanding Academic Book)", ja: "金史良と日帝末植民地文学（大韓民国学術院優秀学術図書）" }, pub: "소명출판" },
-      { year: "2017", type: "역서", title: { ko: "한국문학의 동아시아적 지평 (2018 세종도서 학술부문 선정)", en: "East Asian Horizons of Korean Literature (Trans., 2018 Sejong Book)", ja: "韓国文学の東アジア的地平（韓国語訳・2018世宗図書選定）" }, pub: "소명출판" },
-      { year: "2017", type: "역서", title: { ko: "어군기 (메도루마 슌 지음)", en: "Chronicle of a School of Fish by Medoruma Shun (Trans.)", ja: "魚群記（目取真俊著、韓国語訳）" }, pub: "문학과지성사" },
-      { year: "2016", type: "역서", title: { ko: "아쿠타가와의 중국 기행", en: "Akutagawa's Travels in China (Trans.)", ja: "芥川の中国紀行（韓国語訳）" }, pub: "섬앤섬" },
-      { year: "2015", type: "저서", title: { ko: "기억과 재현 : 만주국 붕괴 이후의 동아시아 문학 (공저)", en: "Memory and Representation: East Asian Literature After the Collapse of Manchukuo (Co-authored)", ja: "記憶と再現：満洲国崩壊以後の東アジア文学（共著）" }, pub: "역락" },
-      { year: "2014", type: "역서", title: { ko: "니이가타 (김시종 지음)", en: "Niigata by Kim Si-jong (Trans.)", ja: "新潟（金時鍾著、韓国語訳）" }, pub: "글누림" },
-      { year: "2014", type: "역서", title: { ko: "(아무도 들려주지 않았던) 일본현대문학 (다카하시 토시오 지음)", en: "Contemporary Japanese Literature by Takahashi Toshio (Trans.)", ja: "（誰も教えてくれなかった）日本現代文学（高橋敏夫著、韓国語訳）" }, pub: "글누림" },
-      { year: "2014", type: "역서", title: { ko: "긴네무 집 (마타요시 에이키 지음)", en: "Ginnemu Mansion by Matayoshi Eiki (Trans.)", ja: "ギンネム屋敷（又吉栄喜著、韓国語訳）" }, pub: "글누림" },
-      { year: "2013", type: "역서", title: { ko: "전쟁하는 신민, 식민지의 국민문화 (와타나베 나오키 지음)", en: "Warring Subjects, Colonial National Culture by Watanabe Naoki (Trans.)", ja: "戦争する臣民、植民地の国民文化（渡辺直紀著、韓国語訳）" }, pub: "소명출판" },
-      { year: "2010", type: "저서", title: { ko: "김사량, 작품과 연구. 3 (공저)", en: "Kim Sa-ryang: Works and Studies Vol. 3 (Co-authored)", ja: "金史良、作品と研究 3（共著）" }, pub: "역락" },
-      { year: "2010", type: "역서", title: { ko: "한국근대 知日작가와 그 문학연구 (시라카와 유타카 지음)", en: "Modern Korean Japan-Knowing Writers and Their Literature by Shirakawa Yutaka (Trans.)", ja: "韓国近代知日作家とその文学研究（白川豊著、韓国語訳）" }, pub: "깊은샘" },
-      { year: "2009", type: "역서", title: { ko: "김사량, 작품과 연구. 2 (김재용·곽형덕 편역)", en: "Kim Sa-ryang: Works and Studies Vol. 2 (Co-edited & Trans.)", ja: "金史良、作品と研究 2（金在湧・郭炯徳 編訳）" }, pub: "역락" },
-      { year: "2008", type: "역서", title: { ko: "김사량, 작품과 연구. 1 (김재용 편)", en: "Kim Sa-ryang: Works and Studies Vol. 1 (Trans.)", ja: "金史良、作品と研究 1（韓国語訳）" }, pub: "역락" }
+      { year: "2026.09", type: "역서", cover: "", title: { ko: "인간 판박이", en: "Human Facsimile (Trans.)", ja: "人間そっくり（韓国語訳）" }, pub: "현대문학" },
+      { year: "2026.04", type: "저서", cover: "", title: { ko: "Korejska diaspora in Književnost (공저)", en: "Korejska diaspora in Književnost (Co-authored)", ja: "Korejska diaspora in Književnost（共著）" }, pub: "Univerza v Ljubljani" },
+      { year: "2026.04", type: "역서", cover: "", title: { ko: "고질라가 오는 밤에 - '사고를 재촉하는 괴수'의 현대사", en: "On the Night Godzilla Comes (Trans.)", ja: "ゴジラが来る夜に（韓国語訳）" }, pub: "소명출판" },
+      { year: "2025.12", type: "역서", cover: "", title: { ko: "낙하산 병사의 선물", en: "The Paratrooper's Gift (Trans.)", ja: "落下傘兵の贈り物（韓国語訳）" }, pub: "소명출판" },
+      { year: "2024.06", type: "역서", cover: "", title: { ko: "배면의 지도", en: "Map of the Reverse Side (Trans.)", ja: "背面の地図（韓国語訳）" }, pub: "소명출판" },
+      { year: "2024.04", type: "저서", cover: "", title: { ko: "마타요시 에이키의 문학세계 (일본어 원서, 공저)", en: "The Literary World of Matayoshi Eiki (Co-authored, in Japanese)", ja: "又吉栄喜の文学世界（共著）" }, pub: "코르사크 (Korsak)" },
+      { year: "2024.04", type: "저서", cover: "", title: { ko: "오무라 마스오와 한국문학", en: "Omura Masuo and Korean Literature", ja: "大村益夫と韓国文学" }, pub: "소명출판" },
+      { year: "2023.12", type: "저서", cover: "", title: { ko: "재일디아스포라와 글로컬리즘 4 (공저)", en: "Zainichi Diaspora and Glocalism 4 (Co-authored)", ja: "在日ディアスポラとグローカリズム4（共著）" }, pub: "보고사" },
+      { year: "2023.10", type: "저서", cover: "", title: { ko: "포스트제국의 심상공간과 문학 (공저)", en: "Post-Imperial Imaginary Spaces and Literature (Co-authored)", ja: "ポスト帝国の心象空間と文学（共著）" }, pub: "소명출판" },
+      { year: "2022.07", type: "역서", cover: "", title: { ko: "일본풍토기", en: "Japanese Fudoki (Trans.)", ja: "日本風土記（韓国語訳）" }, pub: "소명출판" },
+      { year: "2022.03", type: "저서", cover: "", title: { ko: "전후 오키나와문학과 동아시아 (공저)", en: "Postwar Okinawan Literature and East Asia (Co-authored)", ja: "戦後沖縄文学と東アジア（共著）" }, pub: "소명출판" },
+      { year: "2021.08", type: "저서", cover: "", title: { ko: "마이너리티 아이콘 - 재일조선인 사건의 표상과 전유 (공저)", en: "Minority Icons: Representation and Appropriation of Zainichi Incidents (Co-authored)", ja: "マイノリティ・アイコン―在日朝鮮人事件の表象と専有（共著）" }, pub: "역락" },
+      { year: "2020.08", type: "저서", cover: "", title: { ko: "탈유럽의 세계문학론", en: "De-Europeanized Theory of World Literature", ja: "脱ヨーロッパの世界文学論" }, pub: "글누림" },
+      { year: "2020.04", type: "저서", cover: "", title: { ko: "김시종, 재일의 중력과 지평의 사상", en: "Kim Si-jong: Gravity of Zainichi and Thought of the Horizon", ja: "金時鍾、在日の重力と地平の思想" }, pub: "보고사" },
+      { year: "2020.02", type: "역서", cover: "", title: { ko: "오키나와문학 선집", en: "Anthology of Okinawan Literature (Trans.)", ja: "沖縄文学選集（韓国語訳）" }, pub: "소명출판" },
+      { year: "2019.05", type: "역서", cover: "", title: { ko: "무지개 새", en: "Rainbow Bird (Trans.)", ja: "虹の鳥（韓国語訳）" }, pub: "도서출판 아시아" },
+      { year: "2019.03", type: "역서", cover: "", title: { ko: "대동아문학자대회 회의록", en: "Proceedings of the Greater East Asia Writers' Congress (Trans.)", ja: "大東亜文学者大会会議録（韓国語訳）" }, pub: "소명출판" },
+      { year: "2019.01", type: "역서", cover: "", title: { ko: "돼지의 보복 (마타요시 에이키 지음)", en: "The Pig's Retribution by Matayoshi Eiki (Trans.)", ja: "豚の報い（又吉栄喜著、韓国語訳）" }, pub: "창비" },
+      { year: "2019.01", type: "역서", cover: "", title: { ko: "한국문학의 동아시아적 지평 (오무라 마스오 지음, 초판 2쇄)", en: "East Asian Horizons of Korean Literature by Omura Masuo (Trans., 2nd printing)", ja: "韓国文学の東アジア的地平（大村益夫著、韓国語訳・初版2刷）" }, pub: "소명출판" },
+      { year: "2019.01", type: "역서", cover: "", title: { ko: "김시종 시집 지평선 (2018 세종도서 교양부문 선정)", en: "Horizon: Selected Poems of Kim Si-jong (Trans., 2018 Sejong Book)", ja: "金時鍾詩集 地平線（韓国語訳・2018世宗図書選定）" }, pub: "소명출판" },
+      { year: "2018.09", type: "역서", cover: "", title: { ko: "다시 한국행 (김석범 지음, 비매품)", en: "To Korea Again by Kim Sok-pom (Trans.)", ja: "再び韓国へ（金石範著、韓国語訳）" }, pub: "이호철통일로문학상 운영위원회" },
+      { year: "2018", type: "저서", cover: "", title: { ko: "일본 전후문학과 마이너리티문학의 단층 (공저)", en: "Postwar Japanese Literature and Fault Lines of Minority Literature (Co-authored)", ja: "日本戦後文学とマイノリティ文学の断層（共著）" }, pub: "보고사" },
+      { year: "2018", type: "저서", cover: "", title: { ko: "세계문학은 한국문학의 거울인가 (공저)", en: "Is World Literature a Mirror of Korean Literature? (Co-authored)", ja: "世界文学は韓国文学の鏡か（共著）" }, pub: "섬앤섬" },
+      { year: "2018", type: "역서", cover: "", title: { ko: "지평선 : 김시종 시집", en: "Horizon: Poetry Collection of Kim Si-jong (Trans.)", ja: "地平線：金時鍾詩集（韓国語訳）" }, pub: "소명출판" },
+      { year: "2017", type: "저서", cover: "", title: { ko: "새로운 세계문학 속으로 (공저)", en: "Into a New World Literature (Co-authored)", ja: "新しい世界文学の中へ（共著）" }, pub: "보고사" },
+      { year: "2017", type: "저서", cover: "", title: { ko: "김사량과 일제 말 식민지문학 (대한민국학술원 우수학술도서)", en: "Kim Sa-ryang and Late Colonial Literature (NAS Outstanding Academic Book)", ja: "金史良と日帝末植民地文学（大韓民国学術院優秀学術図書）" }, pub: "소명출판" },
+      { year: "2017", type: "역서", cover: "", title: { ko: "한국문학의 동아시아적 지평 (2018 세종도서 학술부문 선정)", en: "East Asian Horizons of Korean Literature (Trans., 2018 Sejong Book)", ja: "韓国文学の東アジア的地平（韓国語訳・2018世宗図書選定）" }, pub: "소명출판" },
+      { year: "2017", type: "역서", cover: "", title: { ko: "어군기 (메도루마 슌 지음)", en: "Chronicle of a School of Fish by Medoruma Shun (Trans.)", ja: "魚群記（目取真俊著、韓国語訳）" }, pub: "문학과지성사" },
+      { year: "2016", type: "역서", cover: "", title: { ko: "아쿠타가와의 중국 기행", en: "Akutagawa's Travels in China (Trans.)", ja: "芥川の中国紀行（韓国語訳）" }, pub: "섬앤섬" },
+      { year: "2015", type: "저서", cover: "", title: { ko: "기억과 재현 : 만주국 붕괴 이후의 동아시아 문학 (공저)", en: "Memory and Representation: East Asian Literature After the Collapse of Manchukuo (Co-authored)", ja: "記憶と再現：満洲国崩壊以後の東アジア文学（共著）" }, pub: "역락" },
+      { year: "2014", type: "역서", cover: "", title: { ko: "니이가타 (김시종 지음)", en: "Niigata by Kim Si-jong (Trans.)", ja: "新潟（金時鍾著、韓国語訳）" }, pub: "글누림" },
+      { year: "2014", type: "역서", cover: "", title: { ko: "(아무도 들려주지 않았던) 일본현대문학 (다카하시 토시오 지음)", en: "Contemporary Japanese Literature by Takahashi Toshio (Trans.)", ja: "（誰も教えてくれなかった）日本現代文学（高橋敏夫著、韓国語訳）" }, pub: "글누림" },
+      { year: "2014", type: "역서", cover: "", title: { ko: "긴네무 집 (마타요시 에이키 지음)", en: "Ginnemu Mansion by Matayoshi Eiki (Trans.)", ja: "ギンネム屋敷（又吉栄喜著、韓国語訳）" }, pub: "글누림" },
+      { year: "2013", type: "역서", cover: "", title: { ko: "전쟁하는 신민, 식민지의 국민문화 (와타나베 나오키 지음)", en: "Warring Subjects, Colonial National Culture by Watanabe Naoki (Trans.)", ja: "戦争する臣民、植民地の国民文化（渡辺直紀著、韓国語訳）" }, pub: "소명출판" },
+      { year: "2010", type: "저서", cover: "", title: { ko: "김사량, 작품과 연구. 3 (공저)", en: "Kim Sa-ryang: Works and Studies Vol. 3 (Co-authored)", ja: "金史良、作品と研究 3（共著）" }, pub: "역락" },
+      { year: "2010", type: "역서", cover: "", title: { ko: "한국근대 知日작가와 그 문학연구 (시라카와 유타카 지음)", en: "Modern Korean Japan-Knowing Writers and Their Literature by Shirakawa Yutaka (Trans.)", ja: "韓国近代知日作家とその文学研究（白川豊著、韓国語訳）" }, pub: "깊은샘" },
+      { year: "2009", type: "역서", cover: "", title: { ko: "김사량, 작품과 연구. 2 (김재용·곽형덕 편역)", en: "Kim Sa-ryang: Works and Studies Vol. 2 (Co-edited & Trans.)", ja: "金史良、作品と研究 2（金在湧・郭炯徳 編訳）" }, pub: "역락" },
+      { year: "2008", type: "역서", cover: "", title: { ko: "김사량, 작품과 연구. 1 (김재용 편)", en: "Kim Sa-ryang: Works and Studies Vol. 1 (Trans.)", ja: "金史良、作品と研究 1（韓国語訳）" }, pub: "역락" }
     ];
 
     // 2. 학술지 게재 논문 전체 49편
@@ -1876,7 +1983,6 @@
       { year: "2008.10", scope: "국외", title: { ko: "「光の中に」を読み返す ― 「内鮮一体」の問題を中心に", en: "Rereading 'Into the Light': Focusing on the Issue of 'Naisen Ittai'", ja: "「光の中に」を読み返す ― 「内鮮一体」の問題を中心に" }, event: "朝鮮学会大会 (레이타쿠대학교)" }
     ];
 
-    // GitHub Issues에 아직 게시글이 없을 때 표시되는 초기 안내 샘플 (첫 Issue 작성 시 자동 대체됨)
     const fallbackArchivePosts = [
       {
         id: "sample-1",
@@ -2045,6 +2151,15 @@
       document.getElementById("awards-list").innerHTML = renderRows(awardsData);
     }
 
+    function renderBookThumb(b) {
+      const isAuthored = b.type === '저서';
+      const fallbackHtml = `<div class="book-thumb-placeholder ${isAuthored ? 'authored' : ''}">${isAuthored ? 'BOOK' : 'TRANS'}</div>`;
+      if (b.cover) {
+        return `<div class="book-thumb"><img src="${b.cover}" alt="${escapeHtml(b.title[currentLang])}" onerror="this.outerHTML='${fallbackHtml.replace(/'/g, "\\'")}'" /></div>`;
+      }
+      return `<div class="book-thumb">${fallbackHtml}</div>`;
+    }
+
     function renderBooks(filter = "all", query = "") {
       const t = i18n[currentLang];
       const q = query.toLowerCase();
@@ -2055,9 +2170,10 @@
       });
       document.getElementById("book-count").textContent = t.countFmt(list.length, books.length);
       document.getElementById("book-list").innerHTML = list.map((b, idx) => `
-        <div class="pub-row">
+        <div class="book-row">
           <div class="pub-num">${padNum(idx + 1)}</div>
           <div class="pub-year">${b.year}</div>
+          ${renderBookThumb(b)}
           <div><span class="pub-tag ${b.type === '저서' ? 'highlight' : ''}">${t.bookTypeLabel[b.type]}</span></div>
           <div class="pub-title">${b.title[currentLang]}</div>
           <div class="pub-venue">${b.pub}</div>
