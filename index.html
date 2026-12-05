@@ -98,20 +98,20 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-shrink: 0;
     }
 
     .nav-menu {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       list-style: none;
     }
 
     .nav-menu a {
       text-decoration: none;
       color: var(--ink-sub);
-      font-size: 13px;
+      font-size: 12.5px;
       transition: color 0.15s;
       white-space: nowrap;
     }
@@ -181,7 +181,7 @@
       font-weight: 500;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       .nav-menu { display: none; }
       .mobile-subnav { display: block; }
     }
@@ -1182,6 +1182,7 @@
           <li><a href="#books" id="nav-books">저서 · 역서</a></li>
           <li><a href="#papers" id="nav-papers">학술논문</a></li>
           <li><a href="#conferences" id="nav-confs">학술활동</a></li>
+          <li><a href="#reviews" id="nav-reviews">비평 · 서평</a></li>
           <li><a href="#contact" id="nav-contact">명함 · 연락처</a></li>
         </ul>
         <div class="lang-switcher" aria-label="Language Switcher">
@@ -1199,6 +1200,7 @@
         <li><a href="#books" id="mnav-books">저서·역서</a></li>
         <li><a href="#papers" id="mnav-papers">학술논문</a></li>
         <li><a href="#conferences" id="mnav-confs">학술활동</a></li>
+        <li><a href="#reviews" id="mnav-reviews">비평·서평</a></li>
         <li><a href="#contact" id="mnav-contact">명함·연락처</a></li>
       </ul>
     </nav>
@@ -1408,9 +1410,28 @@
       <div class="pub-table" id="conf-list"></div>
     </section>
 
+    <section id="reviews">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec07-title"><span>07</span>비평과 서평</h2>
+        <span class="sec-note" id="review-count">전체 40편</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="review-tabs">
+          <button class="tab active" data-filter="all" id="rtab-all">전체 (40)</button>
+          <button class="tab" data-filter="서평" id="rtab-review">서평</button>
+          <button class="tab" data-filter="기고" id="rtab-essay">기고</button>
+          <button class="tab" data-filter="기타" id="rtab-etc">탐방 · 특집 · 서문</button>
+        </div>
+        <input type="text" class="search-box" id="review-search" placeholder="제목 또는 매체명 검색" />
+      </div>
+
+      <div class="pub-table" id="review-list"></div>
+    </section>
+
     <section id="contact" style="border-bottom:none;">
       <div class="sec-head">
-        <h2 class="sec-title" id="sec07-title"><span>07</span>디지털 명함 · 연락처</h2>
+        <h2 class="sec-title" id="sec08-title"><span>08</span>디지털 명함 · 연락처</h2>
         <span class="sec-note">Digital Faculty Card</span>
       </div>
 
@@ -1557,6 +1578,7 @@
         navBooks: "저서 · 역서",
         navPapers: "학술논문",
         navConfs: "학술활동",
+        navReviews: "비평 · 서평",
         navContact: "명함 · 연락처",
         kicker: "명지대학교 인문대학 일어일문학과 교수",
         nameMain: "곽 형 덕",
@@ -1607,7 +1629,13 @@
         ctabDom: "국내 학술대회",
         ctabIntl: "국외 학술대회",
         cSearch: "발표제목 또는 학술대회명 검색",
-        sec07: "<span>07</span>디지털 명함 · 연락처",
+        sec07: "<span>07</span>비평과 서평",
+        rtabAll: "전체 (40)",
+        rtabReview: "서평",
+        rtabEssay: "기고",
+        rtabEtc: "탐방 · 특집 · 서문",
+        rSearch: "제목 또는 매체명 검색",
+        sec08: "<span>08</span>디지털 명함 · 연락처",
         cardHeading: "명지대학교 일어일문학과 곽형덕 교수",
         cardDesc: "학술 교류, 강의·심포지엄 초청 및 연구 문의는 연구실 전화 또는 이메일로 연락해 주시기 바랍니다. 우측 디지털 명함을 이미지(PNG)로 저장하거나 연락처를 복사해 사용하실 수 있습니다.",
         btnPng: "명함 PNG 저장",
@@ -1625,7 +1653,8 @@
         countFmt: (shown, total) => `표시 ${shown}편 / 전체 ${total}편`,
         bookTypeLabel: { "저서": "저서", "역서": "역서" },
         paperLabel: { "SCOPUS": "SCOPUS", "KCI": "KCI", "해외학술지": "해외학술지", "국내일반": "국내일반", "KCI후보": "KCI후보" },
-        confScopeLabel: { "국내": "국내", "국외": "국외" }
+        confScopeLabel: { "국내": "국내", "국외": "국외" },
+        reviewLabel: { "서평": "서평", "기고": "기고", "탐방": "탐방", "특집원고": "특집원고", "서문": "서문", "연재": "연재" }
       },
       en: {
         pageTitle: "Prof. Kwak, HyoungDuck | Dept. of Japanese Language & Literature, Myongji Univ.",
@@ -1636,6 +1665,7 @@
         navBooks: "Books · Trans.",
         navPapers: "Articles",
         navConfs: "Conferences",
+        navReviews: "Criticism · Reviews",
         navContact: "Card · Contact",
         kicker: "Professor, Dept. of Japanese Language & Literature, Myongji University",
         nameMain: "Kwak, HyoungDuck",
@@ -1686,7 +1716,13 @@
         ctabDom: "Domestic (Korea)",
         ctabIntl: "International",
         cSearch: "Search presentation or conference",
-        sec07: "<span>07</span>Digital Business Card & Contact",
+        sec07: "<span>07</span>Criticism & Book Reviews",
+        rtabAll: "All (40)",
+        rtabReview: "Book Reviews",
+        rtabEssay: "Essays",
+        rtabEtc: "Interviews · Features",
+        rSearch: "Search title or publication",
+        sec08: "<span>08</span>Digital Business Card & Contact",
         cardHeading: "Prof. Kwak, HyoungDuck — Myongji University",
         cardDesc: "For academic exchanges, lecture or symposium invitations, and research inquiries, please contact the office by phone or email. You can download the digital faculty card as a PNG image or copy the contact details.",
         btnPng: "Save Card (PNG)",
@@ -1704,7 +1740,8 @@
         countFmt: (shown, total) => `Showing ${shown} of ${total}`,
         bookTypeLabel: { "저서": "Book", "역서": "Trans." },
         paperLabel: { "SCOPUS": "SCOPUS", "KCI": "KCI", "해외학술지": "Intl. Journal", "국내일반": "General", "KCI후보": "KCI Cand." },
-        confScopeLabel: { "국내": "Domestic", "국외": "Intl." }
+        confScopeLabel: { "국내": "Domestic", "국외": "Intl." },
+        reviewLabel: { "서평": "Review", "기고": "Essay", "탐방": "Interview", "특집원고": "Feature", "서문": "Preface", "연재": "Series" }
       },
       ja: {
         pageTitle: "郭炯徳 教授 研究室 | KWAK HYOUNGDUCK — 明知大学校 日語日文学科",
@@ -1715,6 +1752,7 @@
         navBooks: "著書 · 訳書",
         navPapers: "学術論文",
         navConfs: "学会発表",
+        navReviews: "批評 · 書評",
         navContact: "名刺 · 連絡先",
         kicker: "明知大学校 人文大学 日語日文学科 教授",
         nameMain: "郭 炯 徳",
@@ -1765,7 +1803,13 @@
         ctabDom: "韓国内学会",
         ctabIntl: "国際・海外学会",
         cSearch: "発表タイトルまたは学会名で検索",
-        sec07: "<span>07</span>デジタル名刺 · 連絡先",
+        sec07: "<span>07</span>批評および書評",
+        rtabAll: "すべて (40)",
+        rtabReview: "書評",
+        rtabEssay: "寄稿",
+        rtabEtc: "探訪 · 特集 · 序文",
+        rSearch: "タイトルまたは媒体名で検索",
+        sec08: "<span>08</span>デジタル名刺 · 連絡先",
         cardHeading: "明知大学校 日語日文学科 郭炯徳 教授",
         cardDesc: "学術交流、講義・シンポジウムのご依頼および研究に関するお問い合わせは、研究室の電話またはメールにてご連絡ください。右側のデジタル名刺をPNG画像として保存したり、連絡先テキストをコピーしてご利用いただけます。",
         btnPng: "名刺 PNG 保存",
@@ -1783,7 +1827,8 @@
         countFmt: (shown, total) => `表示 ${shown}件 / 全 ${total}件`,
         bookTypeLabel: { "저서": "著書", "역서": "訳書" },
         paperLabel: { "SCOPUS": "SCOPUS", "KCI": "KCI", "해외학술지": "海外学術誌", "국내일반": "国内一般", "KCI후보": "KCI候補" },
-        confScopeLabel: { "국내": "韓国内", "국외": "海外・国際" }
+        confScopeLabel: { "국내": "韓国内", "국외": "海外・国際" },
+        reviewLabel: { "서평": "書評", "기고": "寄稿", "탐방": "探訪", "특집원고": "特集原稿", "서문": "序文", "연재": "連載" }
       }
     };
 
@@ -2097,6 +2142,50 @@
       { year: "2008.10", scope: "국외", title: { ko: "「光の中に」を読み返す ― 「内鮮一体」の問題を中心に", en: "Rereading 'Into the Light': Focusing on the Issue of 'Naisen Ittai'", ja: "「光の中に」を読み返す ― 「内鮮一体」の問題を中心に" }, event: "朝鮮学会大会 (레이타쿠대학교)" }
     ];
 
+    // 4. 비평과 서평 전체 40편
+    const reviews = [
+      { year: "2026", group: "서평", label: "서평", title: "국경을 넘는 ‘생활권’과 ‘혐오’의 동인 - 『낯선 집 - 재일·이주·여성의 자리를 엮다』", outlet: "문학인" },
+      { year: "2026.08", group: "기고", label: "기고", title: "‘양치기 소년’과 ‘고질라’로 보는 공동체의 안과 밖", outlet: "대학지성" },
+      { year: "2026.02", group: "서평", label: "서평", title: "나는 왜 한국학·조선학 연구자가 되었나", outlet: "인문과학연구논총" },
+      { year: "2026", group: "기타", label: "탐방", title: "마지막 시집 『신겐슈(芯言集)』를 준비하는 김시종 시인을 찾아", outlet: "문학인" },
+      { year: "2026", group: "기타", label: "특집원고", title: "새로운 전쟁의 양상과 군사기지의 그림자", outlet: "문학인" },
+      { year: "2026", group: "기타", label: "탐방", title: "장소의 힘과 상상력의 원천 - 마타요시 에이키의 원풍경과 문학", outlet: "문학인" },
+      { year: "2025", group: "기타", label: "서문", title: "빼앗긴 땅에서 희망을 - 호주 원주민의 투쟁과 문학", outlet: "문학인" },
+      { year: "2025", group: "기타", label: "탐방", title: "죽음과 재생의 여로 - 리 고토미의 문학세계", outlet: "문학인" },
+      { year: "2024", group: "기타", label: "탐방", title: "시는 쓰이지 않아도 존재한다 - 재일조선인 김시종 시인과의 대화", outlet: "대산문화재단 대산초대석" },
+      { year: "2023", group: "서평", label: "서평", title: "타인의 고통을 살아가는 문학 - 『회복기』(허은실 지음, 문학동네, 2022)", outlet: "백조" },
+      { year: "2023", group: "기고", label: "기고", title: "김사량, 일본 제국과 식민지, 그리고 '새로운 세계' 사이에서", outlet: "너머 (한국문학번역원)" },
+      { year: "2023", group: "기고", label: "기고", title: "青い屋根の家で―大村益夫先生を想う", outlet: "植民地文化研究 (일본)" },
+      { year: "2023", group: "기고", label: "기고", title: "불온한 혁명, 미완의 꿈 / 미완의 혁명, 불온한 꿈", outlet: "제주문학관 소식지" },
+      { year: "2023", group: "기고", label: "기고", title: "비평의 서정으로 시(詩)를 살다 - 김시종의 시론", outlet: "문학인" },
+      { year: "2022", group: "기타", label: "탐방", title: "일본풍토기 한국어판 출간 및 초기 4부작 완간 기념", outlet: "제주작가" },
+      { year: "2022.08", group: "기고", label: "기고", title: "분단/냉전의 거부와 재일(在日)의 사상 - 김시종 ‘초기 4부작’ 완역에 즈음하여", outlet: "대학지성" },
+      { year: "2022.06", group: "서평", label: "서평", title: "‘해방’ 이후 오끼나와를 둘러싼 차이와 어긋남의 기원", outlet: "창작과비평" },
+      { year: "2022.05", group: "서평", label: "서평", title: "문학의 길 역사의 광장 - 문학가 임헌영과의 대화 (한길사, 2021)", outlet: "인문과학연구논총" },
+      { year: "2022.05", group: "기고", label: "기고", title: "재일조선인 서사가 미국/애플TV를 만났을 때", outlet: "대학지성" },
+      { year: "2021", group: "서평", label: "서평", title: "경계에 선 자들의 외침 소리 - 일본계 미국인 병사를 다룬 일본어 소설을 중심으로", outlet: "문학인" },
+      { year: "2021", group: "서평", label: "서평", title: "『사상으로서의 조선적』", outlet: "인문과학연구논총" },
+      { year: "2021", group: "서평", label: "서평", title: "オキナワをめぐる戦後と冷戦を問う", outlet: "과경" },
+      { year: "2021", group: "기고", label: "기고", title: "유사성의 함정과 연대의 가능성 ― 한국에서 오키나와를 묻다", outlet: "문학사상" },
+      { year: "2020.08", group: "기고", label: "기고", title: "‘아시아작가회의’의 유산과 홋타 요시에", outlet: "계간 아시아" },
+      { year: "2020.06", group: "기고", label: "기고", title: "[명진칼럼] 어제의 세계, 오늘의 세계〈1072호〉", outlet: "명대신문" },
+      { year: "2020.03", group: "기고", label: "기고", title: "오키나와를 확대하면 동아시아 전체가 된다", outlet: "대학지성" },
+      { year: "2019.12", group: "서평", label: "서평", title: "소생하는 계절에 멈춰버린 삶과 기억 : 김시종 『잃어버린 계절』", outlet: "창작과비평" },
+      { year: "2019.11", group: "서평", label: "서평", title: "『오키나와와 조선의 틈새에서』 (오세종 지음, 손지연 옮김)", outlet: "인문과학연구논총" },
+      { year: "2018.08", group: "서평", label: "서평", title: "외국학 연구의 방법론과 범주 - 『오무라 마스오 문학 앨범』", outlet: "인문과학연구논총" },
+      { year: "2018", group: "기고", label: "기고", title: "김시종과 끝나지 않은 혁명 - 첫 시집 『지평선』을 중심으로", outlet: "신생" },
+      { year: "2017", group: "기타", label: "탐방", title: "한국문학의 동아시아적 지평 - 조선문학 연구자 오무라 마스오의 삶과 문학", outlet: "태백" },
+      { year: "2017", group: "서평", label: "서평", title: "책을 말하다 - 『김사량과 일제 말 식민지문학』 (곽형덕 지음)", outlet: "교수신문" },
+      { year: "2017.12", group: "기고", label: "기고", title: "김종한 수필 「탄환」", outlet: "근대서지" },
+      { year: "2016.12", group: "기고", label: "기고", title: "『大陸』 所載 김사량 評論 발굴 소개 / 『國民詩人』 所載 신석정·조영출 詩작품 발굴 소개", outlet: "근대서지" },
+      { year: "2016.09", group: "기고", label: "기고", title: "여전히 말할 수 없음을 끌어안고 : 김시종 『조선과 일본에 살다』 (돌베개, 2016)", outlet: "창작과비평" },
+      { year: "2016.06", group: "기고", label: "기고", title: "김종한 「수련(睡蓮)」 해설 / 조선이 낳은 정열의 무희 : 최승희가 세상에 알려지기까지", outlet: "근대서지" },
+      { year: "2016", group: "기타", label: "연재", title: "김사량과 강원도 연재", outlet: "태백" },
+      { year: "2015.12", group: "기고", label: "기고", title: "김종한에 대한 추억 해설", outlet: "근대서지" },
+      { year: "2014", group: "기고", label: "기고", title: "시마키 겐사쿠의 삶과 문학", outlet: "바리마" },
+      { year: "2013", group: "기고", label: "기고", title: "'변방'의 시어로 '중심'을 해체하다 - 오구마 히데오의 「사계(死界)로부터」", outlet: "리토피아" }
+    ];
+
     const fallbackArchivePosts = [
       {
         id: "sample-1",
@@ -2336,7 +2425,25 @@
       `).join("") || `<div style="padding:24px; text-align:center; color:var(--ink-light); font-size:13px;">${t.noResult}</div>`;
     }
 
-    let bFilter = "all", pFilter = "all", cFilter = "all", aFilter = "all";
+    function renderReviews(filter = "all", query = "") {
+      const t = i18n[currentLang];
+      const q = query.toLowerCase();
+      const list = reviews.filter(r => {
+        return (filter === "all" || r.group === filter) && (r.title.toLowerCase().includes(q) || r.outlet.toLowerCase().includes(q));
+      });
+      document.getElementById("review-count").textContent = t.countFmt(list.length, reviews.length);
+      document.getElementById("review-list").innerHTML = list.map((r, idx) => `
+        <div class="pub-row">
+          <div class="pub-num">${padNum(idx + 1)}</div>
+          <div class="pub-year">${r.year}</div>
+          <div><span class="pub-tag ${r.group === '서평' ? 'highlight' : ''}">${t.reviewLabel[r.label] || r.label}</span></div>
+          <div class="pub-title">${escapeHtml(r.title)}</div>
+          <div class="pub-venue">${escapeHtml(r.outlet)}</div>
+        </div>
+      `).join("") || `<div style="padding:24px; text-align:center; color:var(--ink-light); font-size:13px;">${t.noResult}</div>`;
+    }
+
+    let bFilter = "all", pFilter = "all", cFilter = "all", aFilter = "all", rFilter = "all";
 
     function setLang(lang) {
       if (!i18n[lang]) lang = "ko";
@@ -2366,6 +2473,7 @@
       document.getElementById("nav-books").textContent = t.navBooks;
       document.getElementById("nav-papers").textContent = t.navPapers;
       document.getElementById("nav-confs").textContent = t.navConfs;
+      document.getElementById("nav-reviews").textContent = t.navReviews;
       document.getElementById("nav-contact").textContent = t.navContact;
 
       document.getElementById("mnav-about").textContent = t.navAbout;
@@ -2374,6 +2482,7 @@
       document.getElementById("mnav-books").textContent = t.navBooks;
       document.getElementById("mnav-papers").textContent = t.navPapers;
       document.getElementById("mnav-confs").textContent = t.navConfs;
+      document.getElementById("mnav-reviews").textContent = t.navReviews;
       document.getElementById("mnav-contact").textContent = t.navContact;
 
       document.getElementById("prof-kicker").textContent = t.kicker;
@@ -2432,6 +2541,13 @@
       document.getElementById("conf-search").placeholder = t.cSearch;
 
       document.getElementById("sec07-title").innerHTML = t.sec07;
+      document.getElementById("rtab-all").textContent = t.rtabAll;
+      document.getElementById("rtab-review").textContent = t.rtabReview;
+      document.getElementById("rtab-essay").textContent = t.rtabEssay;
+      document.getElementById("rtab-etc").textContent = t.rtabEtc;
+      document.getElementById("review-search").placeholder = t.rSearch;
+
+      document.getElementById("sec08-title").innerHTML = t.sec08;
       document.getElementById("card-heading").textContent = t.cardHeading;
       document.getElementById("card-desc").textContent = t.cardDesc;
       document.getElementById("btn-png").textContent = t.btnPng;
@@ -2449,6 +2565,7 @@
       renderBooks(bFilter, document.getElementById("book-search").value);
       renderPapers(pFilter, document.getElementById("paper-search").value);
       renderConfs(cFilter, document.getElementById("conf-search").value);
+      renderReviews(rFilter, document.getElementById("review-search").value);
     }
 
     function downloadCard() {
@@ -2487,6 +2604,14 @@
       renderConfs(cFilter, document.getElementById("conf-search").value);
     }));
     document.getElementById("conf-search").addEventListener("input", e => renderConfs(cFilter, e.target.value));
+
+    document.querySelectorAll("#review-tabs .tab").forEach(t => t.addEventListener("click", () => {
+      document.querySelectorAll("#review-tabs .tab").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      rFilter = t.dataset.filter;
+      renderReviews(rFilter, document.getElementById("review-search").value);
+    }));
+    document.getElementById("review-search").addEventListener("input", e => renderReviews(rFilter, e.target.value));
 
     document.querySelectorAll("#archive-tabs .tab").forEach(t => t.addEventListener("click", () => {
       document.querySelectorAll("#archive-tabs .tab").forEach(x => x.classList.remove("active"));
