@@ -6,7 +6,7 @@
   <title>곽형덕 교수 연구실 | KWAK HYOUNGDUCK — 명지대학교 일어일문학과</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@400;500&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -37,11 +37,12 @@
       font-family: var(--sans);
       font-weight: 400;
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.72;
       letter-spacing: -0.015em;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       width: 100%;
+      transition: font-family 0.15s ease;
     }
 
     header {
@@ -79,6 +80,7 @@
       display: inline-block;
       background: var(--muji-red);
       color: #FFFFFF;
+      font-family: 'Noto Sans KR', sans-serif;
       font-size: 11px;
       font-weight: 700;
       padding: 2px 7px;
@@ -130,7 +132,7 @@
       background: transparent;
       padding: 6px 10px;
       min-height: 34px;
-      font-family: var(--sans);
+      font-family: 'Noto Sans KR', 'Noto Sans JP', sans-serif;
       font-size: 12px;
       color: var(--ink-sub);
       cursor: pointer;
@@ -191,38 +193,47 @@
       width: 100%;
     }
 
-    .lang-portal {
+    /* 언어 & 서체 선택 컨트롤 바 */
+    .control-portal {
       margin-top: 24px;
-      padding: 14px 20px;
+      padding: 12px 20px;
       background: var(--surface);
       border: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .portal-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .lang-portal-label {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-light);
       letter-spacing: 0.04em;
     }
 
-    .lang-portal-links {
+    .lang-portal-links,
+    .font-portal-links {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .portal-btn {
-      padding: 8px 16px;
-      min-height: 38px;
+      padding: 6px 13px;
+      min-height: 34px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12.5px;
       background: var(--bg);
       border: 1px solid var(--line);
       color: var(--ink);
@@ -240,6 +251,32 @@
       font-weight: 500;
     }
 
+    .font-btn {
+      padding: 6px 12px;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .font-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .font-btn.active {
+      background: var(--muji-red);
+      color: #FFFFFF;
+      border-color: var(--muji-red);
+      font-weight: 500;
+    }
+
     .hero {
       padding: 44px 0 56px;
       border-bottom: 1px solid var(--line);
@@ -253,51 +290,6 @@
       gap: 24px;
       margin-bottom: 32px;
     }
-
-    .prof-identity {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    /* 시작화면 프로필 사진 프레임 */
-    .prof-photo-frame {
-      width: 116px;
-      height: 144px;
-      flex-shrink: 0;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 5px;
-      position: relative;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-
-    .prof-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-    }
-
-    .prof-photo-fallback {
-      width: 100%;
-      height: 100%;
-      background: var(--surface-warm);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-      color: var(--ink-light);
-      font-family: var(--mono);
-      font-size: 10px;
-      line-height: 1.4;
-    }
-
-    .prof-photo-frame.no-img img { display: none; }
-    .prof-photo-frame.no-img .prof-photo-fallback { display: flex; }
 
     .prof-kicker {
       font-size: 14px;
@@ -562,6 +554,7 @@
     .tab {
       padding: 8px 14px;
       min-height: 38px;
+      font-family: inherit;
       font-size: 13px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -581,7 +574,7 @@
       min-height: 40px;
       border: 1px solid var(--line);
       background: var(--surface);
-      font-family: var(--sans);
+      font-family: inherit;
       font-size: 14px;
       width: 260px;
       max-width: 100%;
@@ -726,7 +719,7 @@
       align-items: center;
       justify-content: center;
       font-size: 12.5px;
-      font-family: var(--sans);
+      font-family: inherit;
       background: var(--surface);
       border: 1px solid var(--muji-red);
       color: var(--muji-red);
@@ -999,6 +992,7 @@
     .btn-simple {
       padding: 11px 18px;
       min-height: 44px;
+      font-family: inherit;
       font-size: 14px;
       background: var(--surface);
       border: 1px solid var(--ink);
@@ -1065,15 +1059,32 @@
       .brand-title { font-size: 14px; }
       .lang-btn { padding: 5px 8px; font-size: 11.5px; }
 
-      .lang-portal {
+      .control-portal {
         margin-top: 16px;
         padding: 12px 14px;
+        gap: 10px;
+      }
+      .portal-group {
+        width: 100%;
+        justify-content: space-between;
       }
       .lang-portal-links {
         width: 100%;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 6px;
+      }
+      .font-portal-links {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 2px;
+      }
+      .font-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 12px;
+        padding: 6px 10px;
       }
       .portal-btn {
         padding: 8px 6px;
@@ -1083,11 +1094,6 @@
 
       .hero { padding: 32px 0 44px; }
       .hero-top { gap: 18px; margin-bottom: 24px; }
-      .prof-identity { gap: 16px; }
-      .prof-photo-frame {
-        width: 92px;
-        height: 114px;
-      }
       .hero-stats {
         width: 100%;
         justify-content: space-between;
@@ -1199,31 +1205,34 @@
   </header>
 
   <main class="container" id="top">
-    <div class="lang-portal">
-      <span class="lang-portal-label">LANGUAGE / 언어 선택 / 言語選択</span>
-      <div class="lang-portal-links">
-        <a href="#ko" class="portal-btn active" data-lang="ko" onclick="setLang('ko'); return false;">한국어</a>
-        <a href="#en" class="portal-btn" data-lang="en" onclick="setLang('en'); return false;">English</a>
-        <a href="#ja" class="portal-btn" data-lang="ja" onclick="setLang('ja'); return false;">日本語</a>
+    <div class="control-portal">
+      <div class="portal-group">
+        <span class="lang-portal-label">LANGUAGE</span>
+        <div class="lang-portal-links">
+          <a href="#ko" class="portal-btn active" data-lang="ko" onclick="setLang('ko'); return false;">한국어</a>
+          <a href="#en" class="portal-btn" data-lang="en" onclick="setLang('en'); return false;">English</a>
+          <a href="#ja" class="portal-btn" data-lang="ja" onclick="setLang('ja'); return false;">日本語</a>
+        </div>
+      </div>
+
+      <div class="portal-group">
+        <span class="lang-portal-label" id="font-label">FONT / 서체</span>
+        <div class="font-portal-links" id="font-switcher">
+          <button type="button" class="font-btn active" data-font="noto-sans" style="font-family:'Noto Sans KR', sans-serif;" onclick="setFont('noto-sans')">본고딕</button>
+          <button type="button" class="font-btn" data-font="nanum-myeongjo" style="font-family:'Nanum Myeongjo', serif;" onclick="setFont('nanum-myeongjo')">나눔명조</button>
+          <button type="button" class="font-btn" data-font="noto-serif" style="font-family:'Noto Serif KR', serif;" onclick="setFont('noto-serif')">본명조</button>
+          <button type="button" class="font-btn" data-font="gowun-batang" style="font-family:'Gowun Batang', serif;" onclick="setFont('gowun-batang')">고운바탕</button>
+          <button type="button" class="font-btn" data-font="gowun-dodum" style="font-family:'Gowun Dodum', sans-serif;" onclick="setFont('gowun-dodum')">고운돋움</button>
+        </div>
       </div>
     </div>
 
     <div class="hero">
       <div class="hero-top">
-        <div class="prof-identity">
-          <!-- GitHub 저장소 루트에 profile.jpg 업로드 시 자동 표시 -->
-          <div class="prof-photo-frame" id="prof-photo-frame">
-            <img src="profile.jpg" alt="곽형덕 교수 프로필 사진" onerror="this.parentElement.classList.add('no-img')" />
-            <div class="prof-photo-fallback">
-              <span>PHOTO</span>
-              <span style="font-size:9px; margin-top:2px;">profile.jpg</span>
-            </div>
-          </div>
-          <div>
-            <span class="prof-kicker" id="prof-kicker">명지대학교 인문대학 일어일문학과 교수</span>
-            <h1 class="prof-name" id="prof-name">곽 형 덕</h1>
-            <div class="prof-name-en" id="prof-name-sub">Kwak, HyoungDuck · Ph.D. in Literature</div>
-          </div>
+        <div>
+          <span class="prof-kicker" id="prof-kicker">명지대학교 인문대학 일어일문학과 교수</span>
+          <h1 class="prof-name" id="prof-name">곽 형 덕</h1>
+          <div class="prof-name-en" id="prof-name-sub">Kwak, HyoungDuck · Ph.D. in Literature</div>
         </div>
 
         <div class="hero-stats">
@@ -1471,6 +1480,60 @@
     const GITHUB_OWNER = "kwak202";
     const GITHUB_REPO = "-ver-1.0";
     let currentLang = "ko";
+    let currentFont = "noto-sans";
+
+    const fontMap = {
+      "noto-sans": "'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif",
+      "nanum-myeongjo": "'Nanum Myeongjo', 'Noto Serif JP', Georgia, serif",
+      "noto-serif": "'Noto Serif KR', 'Noto Serif JP', Georgia, serif",
+      "gowun-batang": "'Gowun Batang', 'Noto Serif JP', Georgia, serif",
+      "gowun-dodum": "'Gowun Dodum', 'Noto Sans JP', -apple-system, sans-serif"
+    };
+
+    const fontLabels = {
+      ko: {
+        label: "FONT / 서체",
+        names: {
+          "noto-sans": "본고딕",
+          "nanum-myeongjo": "나눔명조",
+          "noto-serif": "본명조",
+          "gowun-batang": "고운바탕",
+          "gowun-dodum": "고운돋움"
+        }
+      },
+      en: {
+        label: "FONT",
+        names: {
+          "noto-sans": "Noto Sans",
+          "nanum-myeongjo": "Nanum Serif",
+          "noto-serif": "Noto Serif",
+          "gowun-batang": "Gowun Batang",
+          "gowun-dodum": "Gowun Dodum"
+        }
+      },
+      ja: {
+        label: "FONT / 書体",
+        names: {
+          "noto-sans": "ゴシック",
+          "nanum-myeongjo": "明朝体 I",
+          "noto-serif": "明朝体 II",
+          "gowun-batang": "文学明朝",
+          "gowun-dodum": "丸ゴシック"
+        }
+      }
+    };
+
+    function setFont(fontKey) {
+      if (!fontMap[fontKey]) fontKey = "noto-sans";
+      currentFont = fontKey;
+      document.documentElement.style.setProperty('--sans', fontMap[fontKey]);
+      document.body.style.fontFamily = fontMap[fontKey];
+      try { localStorage.setItem("kwak_lab_font", fontKey); } catch (e) {}
+
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.font === fontKey);
+      });
+    }
 
     new QRCode(document.getElementById("qrcode"), {
       text: "mailto:kwak202@gmail.com",
@@ -1832,7 +1895,7 @@
       }
     ];
 
-    // 1. 저역서 전체 38편 (cover 항목에 책 표지 이미지 경로/URL을 넣으면 작은 표지가 표시됩니다)
+    // 1. 저역서 전체 38편
     const books = [
       { year: "2026.09", type: "역서", cover: "", title: { ko: "인간 판박이", en: "Human Facsimile (Trans.)", ja: "人間そっくり（韓国語訳）" }, pub: "현대문학" },
       { year: "2026.04", type: "저서", cover: "", title: { ko: "Korejska diaspora in Književnost (공저)", en: "Korejska diaspora in Književnost (Co-authored)", ja: "Korejska diaspora in Književnost（共著）" }, pub: "Univerza v Ljubljani" },
@@ -1888,7 +1951,7 @@
       { year: "2020.05", group: "KCI", label: "KCI", isScopus: false, title: { ko: "일본 전후문학과 아시아·아프리카작가회의 - 국민문학론에서 제3세계문학론으로", en: "Postwar Japanese Literature and the Afro-Asian Writers' Association: From National Literature to Third World Literature", ja: "日本戦後文学とアジア・アフリカ作家会議―国民文学論から第三世界文学論へ" }, journal: "일어일문학연구" },
       { year: "2019.08", group: "KCI", label: "KCI", isScopus: false, title: { ko: "피포위 공포와 살육의 기억: 일본문학이 기록한 3.1운동과 조선인", en: "Fear of Siege and Memory of Massacre: The March 1st Movement and Koreans Recorded in Japanese Literature", ja: "被包囲の恐怖と殺戮の記憶：日本文学が記録した3・1運動と朝鮮人" }, journal: "일본·일본인과 3.1운동" },
       { year: "2018.10", group: "KCI", label: "KCI", isScopus: false, title: { ko: "1차 세계대전 시기의 일본문학 - 오가와 미메이와 구로시마 덴지를 중심으로", en: "Japanese Literature During World War I: Focusing on Ogawa Mimei and Kuroshima Denji", ja: "第一次世界大戦期の日本文学―小川未明と黒島伝治を中心に" }, journal: "한일군사문화연구" },
-      { year: "2018.10", group: "INTL", label: "해외학술지", isScopus: false, title: { ko: "The Afro-Asian Writers' Association and a Reimagining of Japan: Intersection of Imperialism and Nationalism", en: "The Afro-Asian Writers' Association and a Reimagining of Japan: Intersection of Imperialism and Nationalism", ja: "The Afro-Asian Writers' Association and a Reimagining of Japan: Intersection of Imperialism and Nationalism" }, journal: "Seoul Journal of Japanese Studies" },
+      { year: "2018.10", group: "KCI", label: "KCI", isScopus: false, title: { ko: "The Afro-Asian Writers' Association and a Reimagining of Japan: Intersection of Imperialism and Nationalism", en: "The Afro-Asian Writers' Association and a Reimagining of Japan: Intersection of Imperialism and Nationalism", ja: "The Afro-Asian Writers' Association and a Reimagining of Japan: Intersection of Imperialism and Nationalism" }, journal: "Seoul Journal of Japanese Studies (서울대학교)" },
       { year: "2018.06", group: "KCI", label: "KCI", isScopus: false, title: { ko: "전후 일본의 '반지성주의'와 마이너리티 - 양정명과 도미무라 준이치를 중심으로", en: "Postwar Japanese 'Anti-Intellectualism' and Minorities: Focusing on Yang Jeong-myeong and Tomimura Junichi", ja: "戦後日本の「反知性主義」とマイノリティ―梁政明と富村順一を中心に" }, journal: "일본사상" },
       { year: "2018.06", group: "KCI", label: "KCI", isScopus: false, title: { ko: "해방 전후 김사량문학과 동아시아 - 『노마만리』 재론", en: "Kim Sa-ryang's Literature Around Liberation and East Asia: Revisiting Ten Thousand Miles of a Dull Horse", ja: "解放前後の金史良文学と東アジア―『駑馬万里』再論" }, journal: "한민족문화연구" },
       { year: "2018.02", group: "KCI", label: "KCI", isScopus: false, title: { ko: "일본 전후문학의 제3세계적 상상력 - 원심력으로서의 세계와 문학", en: "Third-World Imagination in Postwar Japanese Literature: World and Literature as Centrifugal Force", ja: "日本戦後文学の第三世界的想像力―遠心力としての世界と文学" }, journal: "일본학보" },
@@ -2235,6 +2298,13 @@
         btn.classList.toggle('active', btn.dataset.lang === lang);
       });
 
+      const fl = fontLabels[lang];
+      document.getElementById("font-label").textContent = fl.label;
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        const k = btn.dataset.font;
+        if (fl.names[k]) btn.textContent = fl.names[k];
+      });
+
       const t = i18n[lang];
       document.title = t.pageTitle;
       document.getElementById("nav-brand").textContent = t.navBrand;
@@ -2379,6 +2449,11 @@
         setLang(h);
       }
     });
+
+    try {
+      const savedFont = localStorage.getItem("kwak_lab_font");
+      if (savedFont && fontMap[savedFont]) setFont(savedFont);
+    } catch (e) {}
 
     const initialHash = window.location.hash.replace('#', '');
     const initialParam = new URLSearchParams(window.location.search).get('lang');
