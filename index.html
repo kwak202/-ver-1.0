@@ -317,10 +317,11 @@
 
     .hero-stats {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       padding: 16px 24px;
       background: var(--surface);
       border: 1px solid var(--line);
+      flex-wrap: wrap;
     }
 
     .stat-item { text-align: left; }
@@ -1096,9 +1097,10 @@
       .hero-top { gap: 18px; margin-bottom: 24px; }
       .hero-stats {
         width: 100%;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
         padding: 14px 18px;
-        gap: 12px;
+        gap: 14px 16px;
       }
       .stat-num { font-size: 20px; }
 
@@ -1249,6 +1251,10 @@
           <div class="stat-item">
             <span class="stat-num">52</span>
             <span class="stat-label" id="stat-confs">학술대회 발표</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">40</span>
+            <span class="stat-label" id="stat-reviews">비평 · 서평</span>
           </div>
         </div>
       </div>
@@ -1586,6 +1592,7 @@
         statBooks: "저서 · 역서",
         statPapers: "학술지 논문",
         statConfs: "학술대회 발표",
+        statReviews: "비평 · 서평",
         bio: "일본근현대문학 및 동아시아 비교문학을 연구한다. 식민지기 한일 문학의 교차, 재일조선인 디아스포라 문학(김사량·김시종·김석범), 전후 오키나와 마이너리티 문학, 그리고 냉전기 아시아·아프리카 작가회의의 문학적 연대를 주요 연구 주제로 삼고 있다. 나아가 일본 애니메이션과 게임 등 현대 대중서사 영역으로 시야를 넓혀 관련 강의와 연구를 병행하고 있다.",
         tags: ["#일본근현대문학", "#비교문학", "#재일조선인문학", "#오키나와·마이너리티문학", "#일본애니메이션·게임"],
         affil: "명지대학교 인문대학 일어일문학과",
@@ -1673,6 +1680,7 @@
         statBooks: "Books & Trans.",
         statPapers: "Journal Papers",
         statConfs: "Presentations",
+        statReviews: "Reviews & Essays",
         bio: "Researches modern and contemporary Japanese literature and East Asian comparative literature. His primary research areas include literary intersections between Korea and Japan during the colonial period, Zainichi Korean diaspora literature (Kim Sa-ryang, Kim Si-jong, Kim Sok-pom), postwar Okinawan minority literature, and Cold War literary solidarity within the Afro-Asian Writers' Association. He has also expanded his teaching and research into contemporary popular narratives such as Japanese animation and video games.",
         tags: ["#ModernJapaneseLiterature", "#ComparativeLiterature", "#ZainichiLiterature", "#OkinawaMinorityLit", "#JapaneseAnimeAndGames"],
         affil: "Dept. of Japanese Language & Literature, College of Humanities, Myongji University",
@@ -1760,6 +1768,7 @@
         statBooks: "著書 · 訳書",
         statPapers: "学術誌論文",
         statConfs: "学会発表",
+        statReviews: "批評 · 書評",
         bio: "日本近現代文学および東アジア比較文学を研究している。植民地期における韓日文学の交差、在日朝鮮人ディアスポラ文学（金史良・金時鍾・金石範）、戦後沖縄のマイノリティ文学、そして冷戦期のアジア・アフリカ作家会議の文学的連帯を主な研究テーマとしている。さらに、日本のアニメーションやゲームなど現代大衆物語の領域へと視野を広げ、関連する講義と研究を並行して行っている。",
         tags: ["#日本近現代文学", "#比較文学", "#在日朝鮮人文学", "#沖縄・マイノリティ文学", "#日本アニメ・ゲーム"],
         affil: "明知大学校 人文大学 日語日文学科",
@@ -2491,6 +2500,7 @@
       document.getElementById("stat-books").textContent = t.statBooks;
       document.getElementById("stat-papers").textContent = t.statPapers;
       document.getElementById("stat-confs").textContent = t.statConfs;
+      document.getElementById("stat-reviews").textContent = t.statReviews;
 
       document.getElementById("prof-bio").textContent = t.bio;
       document.getElementById("hero-tags").innerHTML = t.tags.map(tag => `<span class="tag-item">${tag}</span>`).join("");
