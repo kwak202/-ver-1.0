@@ -1177,11 +1177,11 @@
       <div class="nav-right">
         <ul class="nav-menu">
           <li><a href="#about" id="nav-about">소개 · 약력</a></li>
-          <li><a href="#grants" id="nav-grants">연구과제 · 수상</a></li>
+          <li><a href="#grants" id="nav-grants">연구과제 · 장학 · 수상</a></li>
+          <li><a href="#archive" id="nav-archive">아카이빙</a></li>
           <li><a href="#books" id="nav-books">저서 · 역서</a></li>
           <li><a href="#papers" id="nav-papers">학술논문</a></li>
           <li><a href="#conferences" id="nav-confs">학술활동</a></li>
-          <li><a href="#archive" id="nav-archive">아카이빙</a></li>
           <li><a href="#contact" id="nav-contact">명함 · 연락처</a></li>
         </ul>
         <div class="lang-switcher" aria-label="Language Switcher">
@@ -1194,11 +1194,11 @@
     <nav class="mobile-subnav" aria-label="Mobile Section Navigation">
       <ul class="mobile-subnav-list">
         <li><a href="#about" id="mnav-about">소개·약력</a></li>
-        <li><a href="#grants" id="mnav-grants">연구과제·수상</a></li>
+        <li><a href="#grants" id="mnav-grants">연구과제·장학·수상</a></li>
+        <li><a href="#archive" id="mnav-archive">아카이빙</a></li>
         <li><a href="#books" id="mnav-books">저서·역서</a></li>
         <li><a href="#papers" id="mnav-papers">학술논문</a></li>
         <li><a href="#conferences" id="mnav-confs">학술활동</a></li>
-        <li><a href="#archive" id="mnav-archive">아카이빙</a></li>
         <li><a href="#contact" id="mnav-contact">명함·연락처</a></li>
       </ul>
     </nav>
@@ -1307,81 +1307,29 @@
 
     <section id="grants">
       <div class="sec-head">
-        <h2 class="sec-title" id="sec02-title"><span>02</span>연구과제 및 수상</h2>
-        <span class="sec-note">Research Grants & Honors</span>
+        <h2 class="sec-title" id="sec02-title"><span>02</span>연구과제 · 장학 · 수상</h2>
+        <span class="sec-note">Research Grants, Fellowships & Honors</span>
       </div>
 
       <div class="two-col">
         <div>
           <div class="list-block-title" id="grants-title">연구비 수혜 (연구책임자)</div>
           <div id="grants-list"></div>
+
+          <div class="list-block-title" id="awards-title" style="margin-top:36px;">수상 및 도서 선정</div>
+          <div id="awards-list"></div>
         </div>
 
         <div>
-          <div class="list-block-title" id="awards-title">수상 및 도서 선정</div>
-          <div id="awards-list"></div>
+          <div class="list-block-title" id="scholarships-title">장학금 수혜</div>
+          <div id="scholarships-list"></div>
         </div>
       </div>
-    </section>
-
-    <section id="books">
-      <div class="sec-head">
-        <h2 class="sec-title" id="sec03-title"><span>03</span>저서 및 역서</h2>
-        <span class="sec-note" id="book-count">전체 38편</span>
-      </div>
-
-      <div class="toolbar">
-        <div class="tabs" id="book-tabs">
-          <button class="tab active" data-filter="all" id="btab-all">전체 (38)</button>
-          <button class="tab" data-filter="저서" id="btab-authored">저서 · 공저</button>
-          <button class="tab" data-filter="역서" id="btab-trans">역서</button>
-        </div>
-        <input type="text" class="search-box" id="book-search" placeholder="도서명 또는 출판사 검색" />
-      </div>
-
-      <div class="pub-table" id="book-list"></div>
-    </section>
-
-    <section id="papers">
-      <div class="sec-head">
-        <h2 class="sec-title" id="sec04-title"><span>04</span>학술지 게재 논문</h2>
-        <span class="sec-note" id="paper-count">전체 49편</span>
-      </div>
-
-      <div class="toolbar">
-        <div class="tabs" id="paper-tabs">
-          <button class="tab active" data-filter="all" id="ptab-all">전체 (49)</button>
-          <button class="tab" data-filter="KCI" id="ptab-kci">KCI 등재지</button>
-          <button class="tab" data-filter="INTL" id="ptab-intl">SCOPUS · 해외학술지</button>
-          <button class="tab" data-filter="ETC" id="ptab-etc">국내일반 · 기타</button>
-        </div>
-        <input type="text" class="search-box" id="paper-search" placeholder="논문제목 또는 학술지 검색" />
-      </div>
-
-      <div class="pub-table" id="paper-list"></div>
-    </section>
-
-    <section id="conferences">
-      <div class="sec-head">
-        <h2 class="sec-title" id="sec05-title"><span>05</span>학술활동 · 학술대회 발표</h2>
-        <span class="sec-note" id="conf-count">전체 52편</span>
-      </div>
-
-      <div class="toolbar">
-        <div class="tabs" id="conf-tabs">
-          <button class="tab active" data-filter="all" id="ctab-all">전체 (52)</button>
-          <button class="tab" data-filter="국내" id="ctab-dom">국내 학술대회</button>
-          <button class="tab" data-filter="국외" id="ctab-intl">국외 학술대회</button>
-        </div>
-        <input type="text" class="search-box" id="conf-search" placeholder="발표제목 또는 학술대회명 검색" />
-      </div>
-
-      <div class="pub-table" id="conf-list"></div>
     </section>
 
     <section id="archive">
       <div class="sec-head">
-        <h2 class="sec-title" id="sec06-title"><span>06</span>연구/저술/비평 아카이빙</h2>
+        <h2 class="sec-title" id="sec03-title"><span>03</span>연구/저술/비평 아카이빙</h2>
         <span class="sec-note" id="archive-count">Research · Writing · Criticism Archive</span>
       </div>
 
@@ -1403,6 +1351,61 @@
         <span id="archive-guide-text">* GitHub 저장소의 Issues에 등록된 교수님(kwak202)의 게시글이 실시간으로 연동됩니다.</span>
         <a href="https://github.com/kwak202/-ver-1.0/issues" target="_blank" rel="noopener noreferrer" style="color:var(--ink-sub); text-decoration:none;" id="archive-manage-link">Issues 관리 바로가기 →</a>
       </div>
+    </section>
+
+    <section id="books">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec04-title"><span>04</span>저서 및 역서</h2>
+        <span class="sec-note" id="book-count">전체 38편</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="book-tabs">
+          <button class="tab active" data-filter="all" id="btab-all">전체 (38)</button>
+          <button class="tab" data-filter="저서" id="btab-authored">저서 · 공저</button>
+          <button class="tab" data-filter="역서" id="btab-trans">역서</button>
+        </div>
+        <input type="text" class="search-box" id="book-search" placeholder="도서명 또는 출판사 검색" />
+      </div>
+
+      <div class="pub-table" id="book-list"></div>
+    </section>
+
+    <section id="papers">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec05-title"><span>05</span>학술지 게재 논문</h2>
+        <span class="sec-note" id="paper-count">전체 49편</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="paper-tabs">
+          <button class="tab active" data-filter="all" id="ptab-all">전체 (49)</button>
+          <button class="tab" data-filter="KCI" id="ptab-kci">KCI 등재지</button>
+          <button class="tab" data-filter="INTL" id="ptab-intl">SCOPUS · 해외학술지</button>
+          <button class="tab" data-filter="ETC" id="ptab-etc">국내일반 · 기타</button>
+        </div>
+        <input type="text" class="search-box" id="paper-search" placeholder="논문제목 또는 학술지 검색" />
+      </div>
+
+      <div class="pub-table" id="paper-list"></div>
+    </section>
+
+    <section id="conferences">
+      <div class="sec-head">
+        <h2 class="sec-title" id="sec06-title"><span>06</span>학술활동 · 학술대회 발표</h2>
+        <span class="sec-note" id="conf-count">전체 52편</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="conf-tabs">
+          <button class="tab active" data-filter="all" id="ctab-all">전체 (52)</button>
+          <button class="tab" data-filter="국내" id="ctab-dom">국내 학술대회</button>
+          <button class="tab" data-filter="국외" id="ctab-intl">국외 학술대회</button>
+        </div>
+        <input type="text" class="search-box" id="conf-search" placeholder="발표제목 또는 학술대회명 검색" />
+      </div>
+
+      <div class="pub-table" id="conf-list"></div>
     </section>
 
     <section id="contact" style="border-bottom:none;">
@@ -1549,11 +1552,11 @@
         pageTitle: "곽형덕 교수 연구실 | KWAK HYOUNGDUCK — 명지대학교 일어일문학과",
         navBrand: "곽형덕 교수 연구실",
         navAbout: "소개 · 약력",
-        navGrants: "연구과제 · 수상",
+        navGrants: "연구과제 · 장학 · 수상",
+        navArchive: "아카이빙",
         navBooks: "저서 · 역서",
         navPapers: "학술논문",
         navConfs: "학술활동",
-        navArchive: "아카이빙",
         navContact: "명함 · 연락처",
         kicker: "명지대학교 인문대학 일어일문학과 교수",
         nameMain: "곽 형 덕",
@@ -1570,26 +1573,11 @@
         sec01: "<span>01</span>학력 및 주요 경력",
         eduTitle: "학력사항",
         careerTitle: "주요 경력",
-        sec02: "<span>02</span>연구과제 및 수상",
+        sec02: "<span>02</span>연구과제 · 장학 · 수상",
         grantsTitle: "연구비 수혜 (연구책임자)",
+        scholarshipsTitle: "장학금 수혜",
         awardsTitle: "수상 및 도서 선정",
-        sec03: "<span>03</span>저서 및 역서",
-        btabAll: "전체 (38)",
-        btabAuthored: "저서 · 공저",
-        btabTrans: "역서",
-        bSearch: "도서명 또는 출판사 검색",
-        sec04: "<span>04</span>학술지 게재 논문",
-        ptabAll: "전체 (49)",
-        ptabKci: "KCI 등재지",
-        ptabIntl: "SCOPUS · 해외학술지",
-        ptabEtc: "국내일반 · 기타",
-        pSearch: "논문제목 또는 학술지 검색",
-        sec05: "<span>05</span>학술활동 · 학술대회 발표",
-        ctabAll: "전체 (52)",
-        ctabDom: "국내 학술대회",
-        ctabIntl: "국외 학술대회",
-        cSearch: "발표제목 또는 학술대회명 검색",
-        sec06: "<span>06</span>연구/저술/비평 아카이빙",
+        sec03: "<span>03</span>연구/저술/비평 아카이빙",
         atabAll: "전체",
         atabResearch: "연구",
         atabWriting: "저술",
@@ -1603,6 +1591,22 @@
         aCatLabel: { "연구": "연구", "저술": "저술", "비평": "비평" },
         modalOrig: "GitHub 원문 / 수정하기 →",
         modalClose: "닫기",
+        sec04: "<span>04</span>저서 및 역서",
+        btabAll: "전체 (38)",
+        btabAuthored: "저서 · 공저",
+        btabTrans: "역서",
+        bSearch: "도서명 또는 출판사 검색",
+        sec05: "<span>05</span>학술지 게재 논문",
+        ptabAll: "전체 (49)",
+        ptabKci: "KCI 등재지",
+        ptabIntl: "SCOPUS · 해외학술지",
+        ptabEtc: "국내일반 · 기타",
+        pSearch: "논문제목 또는 학술지 검색",
+        sec06: "<span>06</span>학술활동 · 학술대회 발표",
+        ctabAll: "전체 (52)",
+        ctabDom: "국내 학술대회",
+        ctabIntl: "국외 학술대회",
+        cSearch: "발표제목 또는 학술대회명 검색",
         sec07: "<span>07</span>디지털 명함 · 연락처",
         cardHeading: "명지대학교 일어일문학과 곽형덕 교수",
         cardDesc: "학술 교류, 강의·심포지엄 초청 및 연구 문의는 연구실 전화 또는 이메일로 연락해 주시기 바랍니다. 우측 디지털 명함을 이미지(PNG)로 저장하거나 연락처를 복사해 사용하실 수 있습니다.",
@@ -1627,11 +1631,11 @@
         pageTitle: "Prof. Kwak, HyoungDuck | Dept. of Japanese Language & Literature, Myongji Univ.",
         navBrand: "Prof. Kwak's Lab",
         navAbout: "Profile · Career",
-        navGrants: "Grants · Awards",
+        navGrants: "Grants · Fellowships",
+        navArchive: "Archive",
         navBooks: "Books · Trans.",
         navPapers: "Articles",
         navConfs: "Conferences",
-        navArchive: "Archive",
         navContact: "Card · Contact",
         kicker: "Professor, Dept. of Japanese Language & Literature, Myongji University",
         nameMain: "Kwak, HyoungDuck",
@@ -1648,26 +1652,11 @@
         sec01: "<span>01</span>Education & Academic Career",
         eduTitle: "Education",
         careerTitle: "Academic Positions",
-        sec02: "<span>02</span>Research Grants & Honors",
+        sec02: "<span>02</span>Research Grants, Fellowships & Honors",
         grantsTitle: "Research Grants (Principal Investigator)",
+        scholarshipsTitle: "Scholarships & Fellowships",
         awardsTitle: "Awards & Book Honors",
-        sec03: "<span>03</span>Books & Translations",
-        btabAll: "All (38)",
-        btabAuthored: "Authored · Co-authored",
-        btabTrans: "Translations",
-        bSearch: "Search title or publisher",
-        sec04: "<span>04</span>Peer-Reviewed Journal Articles",
-        ptabAll: "All (49)",
-        ptabKci: "KCI Indexed",
-        ptabIntl: "SCOPUS · International",
-        ptabEtc: "Domestic General · Other",
-        pSearch: "Search article title or journal",
-        sec05: "<span>05</span>Conference Presentations",
-        ctabAll: "All (52)",
-        ctabDom: "Domestic (Korea)",
-        ctabIntl: "International",
-        cSearch: "Search presentation or conference",
-        sec06: "<span>06</span>Research / Writing / Criticism Archive",
+        sec03: "<span>03</span>Research / Writing / Criticism Archive",
         atabAll: "All",
         atabResearch: "Research",
         atabWriting: "Writing",
@@ -1681,6 +1670,22 @@
         aCatLabel: { "연구": "Research", "저술": "Writing", "비평": "Criticism" },
         modalOrig: "View / Edit on GitHub →",
         modalClose: "Close",
+        sec04: "<span>04</span>Books & Translations",
+        btabAll: "All (38)",
+        btabAuthored: "Authored · Co-authored",
+        btabTrans: "Translations",
+        bSearch: "Search title or publisher",
+        sec05: "<span>05</span>Peer-Reviewed Journal Articles",
+        ptabAll: "All (49)",
+        ptabKci: "KCI Indexed",
+        ptabIntl: "SCOPUS · International",
+        ptabEtc: "Domestic General · Other",
+        pSearch: "Search article title or journal",
+        sec06: "<span>06</span>Conference Presentations",
+        ctabAll: "All (52)",
+        ctabDom: "Domestic (Korea)",
+        ctabIntl: "International",
+        cSearch: "Search presentation or conference",
         sec07: "<span>07</span>Digital Business Card & Contact",
         cardHeading: "Prof. Kwak, HyoungDuck — Myongji University",
         cardDesc: "For academic exchanges, lecture or symposium invitations, and research inquiries, please contact the office by phone or email. You can download the digital faculty card as a PNG image or copy the contact details.",
@@ -1705,11 +1710,11 @@
         pageTitle: "郭炯徳 教授 研究室 | KWAK HYOUNGDUCK — 明知大学校 日語日文学科",
         navBrand: "郭炯徳 教授 研究室",
         navAbout: "紹介 · 略歴",
-        navGrants: "研究課題 · 受賞",
+        navGrants: "研究課題 · 奨学 · 受賞",
+        navArchive: "アーカイブ",
         navBooks: "著書 · 訳書",
         navPapers: "学術論文",
         navConfs: "学会発表",
-        navArchive: "アーカイブ",
         navContact: "名刺 · 連絡先",
         kicker: "明知大学校 人文大学 日語日文学科 教授",
         nameMain: "郭 炯 徳",
@@ -1726,26 +1731,11 @@
         sec01: "<span>01</span>学歴および主な経歴",
         eduTitle: "学歴",
         careerTitle: "主な経歴",
-        sec02: "<span>02</span>研究課題および受賞",
+        sec02: "<span>02</span>研究課題 · 奨学 · 受賞",
         grantsTitle: "研究費採択（研究代表者）",
+        scholarshipsTitle: "奨学金受給",
         awardsTitle: "受賞および図書選定",
-        sec03: "<span>03</span>著書および訳書",
-        btabAll: "すべて (38)",
-        btabAuthored: "著書 · 共著",
-        btabTrans: "訳書",
-        bSearch: "書名または出版社で検索",
-        sec04: "<span>04</span>学術誌掲載論文",
-        ptabAll: "すべて (49)",
-        ptabKci: "KCI登載誌",
-        ptabIntl: "SCOPUS · 海外学術誌",
-        ptabEtc: "国内一般 · その他",
-        pSearch: "論文タイトルまたは学術誌名で検索",
-        sec05: "<span>05</span>学術活動 · 学会発表",
-        ctabAll: "すべて (52)",
-        ctabDom: "韓国内学会",
-        ctabIntl: "国際・海外学会",
-        cSearch: "発表タイトルまたは学会名で検索",
-        sec06: "<span>06</span>研究 / 著述 / 批評 アーカイブ",
+        sec03: "<span>03</span>研究 / 著述 / 批評 アーカイブ",
         atabAll: "すべて",
         atabResearch: "研究",
         atabWriting: "著述",
@@ -1759,6 +1749,22 @@
         aCatLabel: { "연구": "研究", "저술": "著述", "비평": "批評" },
         modalOrig: "GitHub原文 / 編集する →",
         modalClose: "閉じる",
+        sec04: "<span>04</span>著書および訳書",
+        btabAll: "すべて (38)",
+        btabAuthored: "著書 · 共著",
+        btabTrans: "訳書",
+        bSearch: "書名または出版社で検索",
+        sec05: "<span>05</span>学術誌掲載論文",
+        ptabAll: "すべて (49)",
+        ptabKci: "KCI登載誌",
+        ptabIntl: "SCOPUS · 海外学術誌",
+        ptabEtc: "国内一般 · その他",
+        pSearch: "論文タイトルまたは学術誌名で検索",
+        sec06: "<span>06</span>学術活動 · 学会発表",
+        ctabAll: "すべて (52)",
+        ctabDom: "韓国内学会",
+        ctabIntl: "国際・海外学会",
+        cSearch: "発表タイトルまたは学会名で検索",
         sec07: "<span>07</span>デジタル名刺 · 連絡先",
         cardHeading: "明知大学校 日語日文学科 郭炯徳 教授",
         cardDesc: "学術交流、講義・シンポジウムのご依頼および研究に関するお問い合わせは、研究室の電話またはメールにてご連絡ください。右側のデジタル名刺をPNG画像として保存したり、連絡先テキストをコピーしてご利用いただけます。",
@@ -1855,6 +1861,12 @@
         ja: { main: "韓国研究財団 中堅研究者支援事業（多年課題）", sub: "人文学分野 研究代表者" }
       },
       {
+        date: "2022.05–23.04",
+        ko: { main: "스미토모 재단 일본 관련 연구 프로젝트", sub: "The Sumitomo Foundation · 연구책임자" },
+        en: { main: "The Sumitomo Foundation Grant for Japan-Related Research Projects", sub: "Principal Investigator" },
+        ja: { main: "住友財団 日本関連研究プロジェクト助成", sub: "研究代表者" }
+      },
+      {
         date: "2018.10–19.09",
         ko: { main: "노벨문학상과 일본인 작가들", sub: "명지대학교 교내연구비 지원사업" },
         en: { main: "The Nobel Prize in Literature and Japanese Writers", sub: "Myongji University Internal Research Grant" },
@@ -1871,6 +1883,45 @@
         ko: { main: "세계문학으로서의 재일조선인문학 연구", sub: "한국연구재단 학술연구교수 지원사업" },
         en: { main: "A Study on Zainichi Korean Literature as World Literature", sub: "NRF Academic Research Professor Grant" },
         ja: { main: "世界文学としての在日朝鮮人文学研究", sub: "韓国研究財団 学術研究教授支援事業" }
+      }
+    ];
+
+    const scholarshipsData = [
+      {
+        date: "2011–2012",
+        ko: { main: "와세다대학 대학원 해외 유학(컬럼비아대학 대학원 파견) 장학금", sub: "Waseda University Graduate School Overseas Study Scholarship (Columbia Univ.)" },
+        en: { main: "Waseda University Graduate School Overseas Study Scholarship (Visiting Columbia Univ.)", sub: "Graduate Exchange Fellowship" },
+        ja: { main: "早稲田大学大学院 海外留学（コロンビア大学大学院派遣）奨学金", sub: "早稲田大学大学院" }
+      },
+      {
+        date: "2008–2011",
+        ko: { main: "문부성 국비유학생 일본국내 장학금", sub: "MEXT (Japanese Government) Scholarship" },
+        en: { main: "MEXT (Japanese Government) Scholarship for International Students", sub: "Ministry of Education, Culture, Sports, Science and Technology" },
+        ja: { main: "文部科学省 国費外国人留学生 日本国内奨学金", sub: "日本国政府（文部科学省）" }
+      },
+      {
+        date: "2008",
+        ko: { main: "와세다대학 대학원 석사 졸업생 대상 田中隆昭 장학금", sub: "다나카 다카아키(田中隆昭) 장학금" },
+        en: { main: "Tanaka Takaaki Scholarship for Waseda University Master's Graduates", sub: "Waseda University Graduate School" },
+        ja: { main: "早稲田大学大学院 修士卒業生対象 田中隆昭奨学金", sub: "早稲田大学大学院" }
+      },
+      {
+        date: "2007–2008",
+        ko: { main: "JASSO 문부성 학습장려금", sub: "일본학생지원기구(JASSO)" },
+        en: { main: "JASSO Monbukagakusho Honors Scholarship for Privately-Financed International Students", sub: "Japan Student Services Organization" },
+        ja: { main: "JASSO 文部科学省 外国人留学生学習奨励費", sub: "日本学生支援機構" }
+      },
+      {
+        date: "2007",
+        ko: { main: "와세다대학 대학원 오노 아즈사 장학금", sub: "오노 아즈사(小野梓) 기념 장학금" },
+        en: { main: "Ono Azusa Memorial Scholarship, Waseda University", sub: "Waseda University Graduate School" },
+        ja: { main: "早稲田大学大学院 小野梓記念奨学金", sub: "早稲田大学大学院" }
+      },
+      {
+        date: "2005–2006",
+        ko: { main: "JASSO 문부성 학습장려금", sub: "일본학생지원기구(JASSO)" },
+        en: { main: "JASSO Monbukagakusho Honors Scholarship for Privately-Financed International Students", sub: "Japan Student Services Organization" },
+        ja: { main: "JASSO 文部科学省 外国人留学生学習奨励費", sub: "日本学生支援機構" }
       }
     ];
 
@@ -2211,6 +2262,7 @@
       document.getElementById("edu-list").innerHTML = renderRows(eduData);
       document.getElementById("career-list").innerHTML = renderRows(careerData);
       document.getElementById("grants-list").innerHTML = renderRows(grantsData);
+      document.getElementById("scholarships-list").innerHTML = renderRows(scholarshipsData);
       document.getElementById("awards-list").innerHTML = renderRows(awardsData);
     }
 
@@ -2310,18 +2362,18 @@
       document.getElementById("nav-brand").textContent = t.navBrand;
       document.getElementById("nav-about").textContent = t.navAbout;
       document.getElementById("nav-grants").textContent = t.navGrants;
+      document.getElementById("nav-archive").textContent = t.navArchive;
       document.getElementById("nav-books").textContent = t.navBooks;
       document.getElementById("nav-papers").textContent = t.navPapers;
       document.getElementById("nav-confs").textContent = t.navConfs;
-      document.getElementById("nav-archive").textContent = t.navArchive;
       document.getElementById("nav-contact").textContent = t.navContact;
 
       document.getElementById("mnav-about").textContent = t.navAbout;
       document.getElementById("mnav-grants").textContent = t.navGrants;
+      document.getElementById("mnav-archive").textContent = t.navArchive;
       document.getElementById("mnav-books").textContent = t.navBooks;
       document.getElementById("mnav-papers").textContent = t.navPapers;
       document.getElementById("mnav-confs").textContent = t.navConfs;
-      document.getElementById("mnav-archive").textContent = t.navArchive;
       document.getElementById("mnav-contact").textContent = t.navContact;
 
       document.getElementById("prof-kicker").textContent = t.kicker;
@@ -2347,28 +2399,10 @@
 
       document.getElementById("sec02-title").innerHTML = t.sec02;
       document.getElementById("grants-title").textContent = t.grantsTitle;
+      document.getElementById("scholarships-title").textContent = t.scholarshipsTitle;
       document.getElementById("awards-title").textContent = t.awardsTitle;
 
       document.getElementById("sec03-title").innerHTML = t.sec03;
-      document.getElementById("btab-all").textContent = t.btabAll;
-      document.getElementById("btab-authored").textContent = t.btabAuthored;
-      document.getElementById("btab-trans").textContent = t.btabTrans;
-      document.getElementById("book-search").placeholder = t.bSearch;
-
-      document.getElementById("sec04-title").innerHTML = t.sec04;
-      document.getElementById("ptab-all").textContent = t.ptabAll;
-      document.getElementById("ptab-kci").textContent = t.ptabKci;
-      document.getElementById("ptab-intl").textContent = t.ptabIntl;
-      document.getElementById("ptab-etc").textContent = t.ptabEtc;
-      document.getElementById("paper-search").placeholder = t.pSearch;
-
-      document.getElementById("sec05-title").innerHTML = t.sec05;
-      document.getElementById("ctab-all").textContent = t.ctabAll;
-      document.getElementById("ctab-dom").textContent = t.ctabDom;
-      document.getElementById("ctab-intl").textContent = t.ctabIntl;
-      document.getElementById("conf-search").placeholder = t.cSearch;
-
-      document.getElementById("sec06-title").innerHTML = t.sec06;
       document.getElementById("atab-all").textContent = t.atabAll;
       document.getElementById("atab-research").textContent = t.atabResearch;
       document.getElementById("atab-writing").textContent = t.atabWriting;
@@ -2377,6 +2411,25 @@
       document.getElementById("archive-write-btn").textContent = t.aWriteBtn;
       document.getElementById("archive-guide-text").textContent = t.aGuide;
       document.getElementById("archive-manage-link").textContent = t.aManage;
+
+      document.getElementById("sec04-title").innerHTML = t.sec04;
+      document.getElementById("btab-all").textContent = t.btabAll;
+      document.getElementById("btab-authored").textContent = t.btabAuthored;
+      document.getElementById("btab-trans").textContent = t.btabTrans;
+      document.getElementById("book-search").placeholder = t.bSearch;
+
+      document.getElementById("sec05-title").innerHTML = t.sec05;
+      document.getElementById("ptab-all").textContent = t.ptabAll;
+      document.getElementById("ptab-kci").textContent = t.ptabKci;
+      document.getElementById("ptab-intl").textContent = t.ptabIntl;
+      document.getElementById("ptab-etc").textContent = t.ptabEtc;
+      document.getElementById("paper-search").placeholder = t.pSearch;
+
+      document.getElementById("sec06-title").innerHTML = t.sec06;
+      document.getElementById("ctab-all").textContent = t.ctabAll;
+      document.getElementById("ctab-dom").textContent = t.ctabDom;
+      document.getElementById("ctab-intl").textContent = t.ctabIntl;
+      document.getElementById("conf-search").placeholder = t.cSearch;
 
       document.getElementById("sec07-title").innerHTML = t.sec07;
       document.getElementById("card-heading").textContent = t.cardHeading;
@@ -2392,10 +2445,10 @@
       document.getElementById("mc-addr").textContent = t.mcAddr;
 
       renderStaticLists(lang);
+      renderArchive(aFilter, document.getElementById("archive-search").value);
       renderBooks(bFilter, document.getElementById("book-search").value);
       renderPapers(pFilter, document.getElementById("paper-search").value);
       renderConfs(cFilter, document.getElementById("conf-search").value);
-      renderArchive(aFilter, document.getElementById("archive-search").value);
     }
 
     function downloadCard() {
