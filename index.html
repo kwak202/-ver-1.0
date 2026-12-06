@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>곽형덕 교수 연구실 | KWAK HYOUNGDUCK — 명지대학교 일어일문학과</title>
+  <title>곽형덕 교수 연구실 | KWAK HYOUNGDUCK — 명지대학교 일어일문학전공</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@400;500&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -11,1214 +11,152 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
-    :root {
-      --bg: #FAF9F6;
-      --surface: #FFFFFF;
-      --surface-warm: #F3F1EC;
-      --ink: #222222;
-      --ink-sub: #5E5C56;
-      --ink-light: #96938B;
-      --line: #E6E3DC;
-      --muji-red: #7F1D1D;
-      --mono: 'IBM Plex Mono', monospace;
-      --sans: 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      overflow-x: hidden;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 1.72;
-      letter-spacing: -0.015em;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      width: 100%;
-      transition: font-family 0.15s ease;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(250, 249, 246, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      white-space: nowrap;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      display: inline-block;
-      background: var(--muji-red);
-      color: #FFFFFF;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      letter-spacing: 0.06em;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-shrink: 0;
-    }
-
-    .nav-menu {
-      display: flex;
-      gap: 14px;
-      list-style: none;
-    }
-
-    .nav-menu a {
-      text-decoration: none;
-      color: var(--ink-sub);
-      font-size: 12.5px;
-      transition: color 0.15s;
-      white-space: nowrap;
-    }
-
-    .nav-menu a:hover {
-      color: var(--muji-red);
-      font-weight: 500;
-    }
-
-    .lang-switcher {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 10px;
-      min-height: 34px;
-      font-family: 'Noto Sans KR', 'Noto Sans JP', sans-serif;
-      font-size: 12px;
-      color: var(--ink-sub);
-      cursor: pointer;
-      border-right: 1px solid var(--line);
-      transition: all 0.15s;
-    }
-
-    .lang-btn:last-child { border-right: none; }
-
-    .lang-btn.active {
-      background: var(--muji-red);
-      color: #FFFFFF;
-      font-weight: 500;
-    }
-
-    .mobile-subnav {
-      display: none;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-top: 1px solid var(--line);
-      background: var(--bg);
-      padding: 0 16px;
-      scrollbar-width: none;
-    }
-
-    .mobile-subnav::-webkit-scrollbar { display: none; }
-
-    .mobile-subnav-list {
-      display: flex;
-      gap: 18px;
-      list-style: none;
-      padding: 10px 0;
-    }
-
-    .mobile-subnav-list a {
-      text-decoration: none;
-      color: var(--ink-sub);
-      font-size: 13px;
-      white-space: nowrap;
-      padding: 2px 0;
-    }
-
-    .mobile-subnav-list a:active,
-    .mobile-subnav-list a:hover {
-      color: var(--muji-red);
-      font-weight: 500;
-    }
-
-    @media (max-width: 1024px) {
-      .nav-menu { display: none; }
-      .mobile-subnav { display: block; }
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-      width: 100%;
-    }
-
-    /* 언어 & 서체 선택 컨트롤 바 */
-    .control-portal {
-      margin-top: 24px;
-      padding: 12px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .portal-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .lang-portal-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-light);
-      letter-spacing: 0.04em;
-    }
-
-    .lang-portal-links,
-    .font-portal-links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .portal-btn {
-      padding: 6px 13px;
-      min-height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12.5px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s;
-    }
-
-    .portal-btn:hover { border-color: var(--ink); }
-
-    .portal-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-      font-weight: 500;
-    }
-
-    .font-btn {
-      padding: 6px 12px;
-      min-height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12.5px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--ink-sub);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .font-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-
-    .font-btn.active {
-      background: var(--muji-red);
-      color: #FFFFFF;
-      border-color: var(--muji-red);
-      font-weight: 500;
-    }
-
-    .hero {
-      padding: 44px 0 56px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 24px;
-      margin-bottom: 32px;
-    }
-
-    .prof-kicker {
-      font-size: 14px;
-      color: var(--muji-red);
-      font-weight: 500;
-      margin-bottom: 8px;
-      display: block;
-      word-break: keep-all;
-    }
-
-    .prof-name {
-      font-size: clamp(32px, 6vw, 44px);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-    }
-
-    .prof-name-en {
-      font-family: var(--mono);
-      font-size: 15px;
-      color: var(--ink-sub);
-      font-weight: 400;
-      margin-top: 8px;
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 24px;
-      padding: 16px 24px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-
-    .stat-item { text-align: left; }
-
-    .stat-num {
-      font-family: var(--mono);
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--ink);
-      display: block;
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--ink-light);
-    }
-
-    .hero-body {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 48px;
-      padding-top: 32px;
-      border-top: 1px solid var(--ink);
-      align-items: start;
-    }
-
-    @media (max-width: 840px) {
-      .hero-body {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-    }
-
-    .prof-bio {
-      font-size: 15.5px;
-      color: var(--ink-sub);
-      line-height: 1.85;
-      margin-bottom: 24px;
-      word-break: keep-all;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag-item {
-      font-size: 13px;
-      color: var(--ink-sub);
-      background: var(--surface-warm);
-      padding: 6px 12px;
-      border-radius: 2px;
-    }
-
-    .info-list {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 8px 20px;
-    }
-
-    .info-row {
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 100px 1fr;
-      gap: 12px;
-      font-size: 14px;
-      word-break: break-word;
-    }
-
-    .info-row:last-child { border-bottom: none; }
-
-    .info-label {
-      font-size: 11.5px;
-      font-family: var(--mono);
-      color: var(--ink-light);
-      padding-top: 2px;
-    }
-
-    .courses-box {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 20px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .courses-head {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 140px;
-    }
-
-    .courses-kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muji-red);
-      letter-spacing: 0.05em;
-    }
-
-    .courses-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .course-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .course-pill {
-      font-size: 13.5px;
-      color: var(--ink);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      padding: 6px 13px;
-    }
-
-    .course-pill.etc {
-      color: var(--ink-light);
-      font-family: var(--mono);
-      font-size: 12.5px;
-      background: transparent;
-    }
-
-    section {
-      padding: 56px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .sec-head {
-      margin-bottom: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .sec-title {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .sec-title span {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--muji-red);
-      margin-right: 10px;
-    }
-
-    .sec-note {
-      font-size: 13px;
-      color: var(--ink-light);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-
-    @media (max-width: 820px) {
-      .two-col { grid-template-columns: 1fr; gap: 32px; }
-    }
-
-    .list-block-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      padding-bottom: 10px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .row-item {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 108px 1fr;
-      gap: 14px;
-      font-size: 14.5px;
-    }
-
-    .row-date {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--ink-light);
-      padding-top: 2px;
-    }
-
-    .row-main {
-      font-weight: 500;
-      color: var(--ink);
-      word-break: keep-all;
-    }
-
-    .row-sub {
-      font-size: 13px;
-      color: var(--ink-sub);
-      margin-top: 4px;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .tab {
-      padding: 8px 14px;
-      min-height: 38px;
-      font-family: inherit;
-      font-size: 13px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink-sub);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .tab.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
-
-    .search-box {
-      padding: 9px 14px;
-      min-height: 40px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      font-family: inherit;
-      font-size: 14px;
-      width: 260px;
-      max-width: 100%;
-      border-radius: 0;
-      -webkit-appearance: none;
-    }
-
-    .search-box:focus {
-      outline: none;
-      border-color: var(--ink);
-    }
-
-    .pub-table {
-      background: var(--surface);
-      border-top: 1px solid var(--ink);
-    }
-
-    .pub-row {
-      display: grid;
-      grid-template-columns: 42px 86px 96px 1fr 220px;
-      gap: 14px;
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--line);
-      align-items: baseline;
-      font-size: 14px;
-      transition: background 0.12s;
-    }
-
-    .pub-row:hover { background: var(--surface-warm); }
-
-    /* 도서 목록 전용 행 (작은 책 표지 썸네일 포함) */
-    .book-row {
-      display: grid;
-      grid-template-columns: 38px 76px 40px 68px 1fr 200px;
-      gap: 14px;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      align-items: center;
-      font-size: 14px;
-      transition: background 0.12s;
-    }
-
-    .book-row:hover { background: var(--surface-warm); }
-
-    .book-thumb {
-      width: 38px;
-      height: 54px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.05);
-    }
-
-    .book-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .book-thumb-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #F7F5F0 0%, #ECE8DF 100%);
-      border-left: 3px solid var(--line);
-      font-family: var(--mono);
-      font-size: 8px;
-      color: var(--ink-light);
-      letter-spacing: 0.03em;
-      text-align: center;
-      line-height: 1.2;
-    }
-
-    .book-thumb-placeholder.authored {
-      border-left-color: var(--muji-red);
-      color: var(--muji-red);
-      background: linear-gradient(135deg, #FDF8F8 0%, #F5EAE8 100%);
-    }
-
-    .pub-num {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muji-red);
-    }
-
-    .pub-year {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--ink-light);
-    }
-
-    .pub-tag {
-      font-size: 11.5px;
-      padding: 2px 8px;
-      background: var(--surface-warm);
-      color: var(--ink-sub);
-      display: inline-block;
-      width: fit-content;
-    }
-
-    .pub-tag.highlight {
-      background: #FDF2F2;
-      color: var(--muji-red);
-      font-weight: 500;
-    }
-
-    .pub-title {
-      color: var(--ink);
-      font-weight: 400;
-      word-break: keep-all;
-      line-height: 1.65;
-    }
-
-    .pub-venue {
-      font-size: 13px;
-      color: var(--ink-sub);
-      text-align: right;
-      word-break: keep-all;
-    }
-
-    /* 아카이빙 게시판 전용 스타일 */
-    .archive-toolbar-right {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .write-link-btn {
-      padding: 8px 14px;
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12.5px;
-      font-family: inherit;
-      background: var(--surface);
-      border: 1px solid var(--muji-red);
-      color: var(--muji-red);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-
-    .write-link-btn:hover {
-      background: var(--muji-red);
-      color: #FFFFFF;
-    }
-
-    .board-row {
-      display: grid;
-      grid-template-columns: 42px 96px 76px 1fr 110px;
-      gap: 14px;
-      padding: 17px 18px;
-      border-bottom: 1px solid var(--line);
-      align-items: center;
-      font-size: 14.5px;
-      cursor: pointer;
-      transition: background 0.12s;
-    }
-
-    .board-row:hover { background: var(--surface-warm); }
-
-    .board-title {
-      font-weight: 500;
-      color: var(--ink);
-      word-break: keep-all;
-      line-height: 1.55;
-    }
-
-    .board-excerpt {
-      font-size: 12.5px;
-      color: var(--ink-sub);
-      margin-top: 3px;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .board-action {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-light);
-      text-align: right;
-    }
-
-    .board-row:hover .board-action { color: var(--muji-red); }
-
-    .archive-guide {
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--ink-light);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* 게시글 상세 모달 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(34, 34, 34, 0.55);
-      z-index: 300;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      background: var(--surface);
-      border: 1px solid var(--ink);
-      width: 100%;
-      max-width: 760px;
-      max-height: 86vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
-    }
-
-    .modal-header {
-      padding: 22px 26px 18px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .modal-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .modal-title {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.4;
-      word-break: keep-all;
-    }
-
-    .modal-close {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      width: 36px;
-      height: 36px;
-      font-size: 18px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .modal-close:hover { border-color: var(--ink); }
-
-    .modal-body {
-      padding: 24px 26px;
-      overflow-y: auto;
-      font-size: 15px;
-      line-height: 1.85;
-      color: var(--ink);
-      word-break: keep-all;
-    }
-
-    .modal-body p { margin-bottom: 14px; }
-    .modal-body h1, .modal-body h2, .modal-body h3 { margin: 20px 0 10px; font-size: 17px; }
-    .modal-body ul, .modal-body ol { padding-left: 20px; margin-bottom: 14px; }
-    .modal-body blockquote {
-      border-left: 3px solid var(--muji-red);
-      padding-left: 14px;
-      color: var(--ink-sub);
-      margin: 14px 0;
-    }
-    .modal-body img {
-      max-width: 100%;
-      height: auto;
-      margin: 12px 0;
-      border: 1px solid var(--line);
-    }
-    .modal-body a {
-      color: var(--muji-red);
-      text-decoration: underline;
-    }
-
-    .modal-footer {
-      padding: 14px 26px;
-      border-top: 1px solid var(--line);
-      background: var(--bg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 12.5px;
-    }
-
-    .modal-github-link {
-      color: var(--ink-sub);
-      text-decoration: none;
-    }
-
-    .modal-github-link:hover {
-      color: var(--muji-red);
-      text-decoration: underline;
-    }
-
-    .card-section {
-      background: var(--surface-warm);
-      border: 1px solid var(--line);
-      padding: 36px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-      gap: 36px;
-      align-items: center;
-    }
-
-    .muji-card {
-      width: 100%;
-      max-width: 100%;
-      aspect-ratio: 9 / 5;
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      padding: 24px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    .mc-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .mc-univ {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .mc-univ span {
-      display: block;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 400;
-      color: var(--ink-light);
-    }
-
-    .mc-dept {
-      text-align: right;
-      font-size: 11.5px;
-      color: var(--ink-sub);
-      line-height: 1.45;
-    }
-
-    .mc-mid {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin: 12px 0;
-    }
-
-    .mc-role {
-      font-size: 11.5px;
-      color: var(--muji-red);
-      margin-bottom: 2px;
-    }
-
-    .mc-name {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
-
-    .mc-en {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-sub);
-    }
-
-    .mc-bot {
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
-      font-size: 11.5px;
-      color: var(--ink-sub);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-
-    .btn-simple {
-      padding: 11px 18px;
-      min-height: 44px;
-      font-family: inherit;
-      font-size: 14px;
-      background: var(--surface);
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-simple.primary {
-      background: var(--ink);
-      color: #FFFFFF;
-    }
-
-    .btn-simple:hover { opacity: 0.82; }
-
-    footer {
-      padding: 40px 24px 56px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--ink-light);
-    }
-
-    @media (max-width: 820px) {
-      .pub-row, .board-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px 10px;
-        padding: 16px 14px;
-      }
-      .book-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px 10px;
-        padding: 14px;
-      }
-      .pub-title, .board-title-wrap {
-        width: 100%;
-        margin-top: 2px;
-      }
-      .pub-title { font-size: 15px; }
-      .pub-venue {
-        width: 100%;
-        text-align: left;
-        font-size: 13px;
-        color: var(--ink-sub);
-      }
-      .board-action {
-        width: 100%;
-        text-align: left;
-        margin-top: 2px;
-      }
-      .card-section {
-        grid-template-columns: 1fr;
-        padding: 24px 18px;
-        gap: 24px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .container { padding: 0 16px; }
-      .nav-inner { padding: 0 16px; height: 56px; }
-      .brand-title { font-size: 14px; }
-      .lang-btn { padding: 5px 8px; font-size: 11.5px; }
-
-      .control-portal {
-        margin-top: 16px;
-        padding: 12px 14px;
-        gap: 10px;
-      }
-      .portal-group {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .lang-portal-links {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-      }
-      .font-portal-links {
-        width: 100%;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 2px;
-      }
-      .font-btn {
-        white-space: nowrap;
-        flex-shrink: 0;
-        font-size: 12px;
-        padding: 6px 10px;
-      }
-      .portal-btn {
-        padding: 8px 6px;
-        font-size: 12px;
-        text-align: center;
-      }
-
-      .hero { padding: 32px 0 44px; }
-      .hero-top { gap: 18px; margin-bottom: 24px; }
-      .hero-stats {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        padding: 14px 18px;
-        gap: 14px 16px;
-      }
-      .stat-num { font-size: 20px; }
-
-      .info-list { padding: 4px 16px; }
-      .info-row {
-        grid-template-columns: 1fr;
-        gap: 3px;
-        padding: 11px 0;
-        font-size: 14.5px;
-      }
-
-      .courses-box { padding: 16px; }
-      .course-pill { font-size: 13px; padding: 6px 11px; }
-
-      section { padding: 44px 0; }
-      .sec-title { font-size: 19px; }
-
-      .row-item {
-        grid-template-columns: 1fr;
-        gap: 4px;
-        padding: 14px 0;
-      }
-      .row-main { font-size: 15px; }
-
-      .toolbar, .archive-toolbar-right {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-      }
-      .tabs {
-        width: 100%;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 4px;
-      }
-      .tab {
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      .search-box {
-        width: 100%;
-        font-size: 16px;
-      }
-
-      .modal-backdrop { padding: 12px; }
-      .modal-header { padding: 18px 18px 14px; }
-      .modal-title { font-size: 17px; }
-      .modal-body { padding: 18px; font-size: 14.5px; }
-      .modal-footer { padding: 12px 18px; }
-
-      .muji-card {
-        aspect-ratio: auto;
-        min-height: 210px;
-        padding: 18px 18px;
-      }
-      .mc-name {
-        font-size: 19px;
-        letter-spacing: 0.08em;
-      }
-      .mc-dept { font-size: 11px; }
-      .mc-bot { font-size: 11px; }
-
-      .btn-group { flex-direction: column; }
-      .btn-simple { width: 100%; text-align: center; }
-    }
+    :root{--bg:#F7F6F3;--surface:#fff;--surface-warm:#F1EFEA;--ink:#1C1C1C;--ink-sub:#4A4843;--ink-light:#6F6B63;--line:#E3E0D8;--muji-red:#7F1D1D;--mono:'IBM Plex Mono',monospace;--sans:'Noto Sans KR','Noto Sans JP',-apple-system,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+    a{color:inherit}
+    button,input{font-family:inherit}
+    :focus-visible{outline:2px solid var(--muji-red);outline-offset:2px}
+    header{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--line)}
+    .wrap,.container{max-width:960px;margin:0 auto;padding:0 24px}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;min-width:0;white-space:nowrap}
+    .brand-title{overflow:hidden;text-overflow:ellipsis}
+    .brand-mark{background:var(--muji-red);color:#fff;font-size:11px;padding:2px 7px}
+    .nav-right{display:flex;gap:8px;align-items:center;flex-shrink:0}
+    .lang-switcher{display:inline-flex;border:1px solid var(--line)}
+    .lang-btn{border:0;background:none;min-height:34px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--ink-sub)}
+    .lang-btn.active{background:var(--muji-red);color:#fff}
+    .font-menu{position:relative}
+    .font-menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);min-height:36px;padding:4px 10px;font-size:13px}
+    .font-menu summary::-webkit-details-marker{display:none}
+    .font-panel{position:absolute;right:0;top:42px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.1);padding:10px;width:170px;display:flex;flex-direction:column;gap:6px}
+    .lang-portal-label{font-size:11px;color:var(--ink-light)}
+    .font-btn{background:var(--bg);border:1px solid var(--line);padding:7px;cursor:pointer;font-size:13px}
+    .font-btn.active{background:var(--muji-red);color:#fff}
+    .section-nav{border-top:1px solid var(--line)}
+    .section-nav ul{display:flex;list-style:none;overflow-x:auto;scrollbar-width:none;justify-content:space-between;gap:20px}
+    .section-nav a{display:block;padding:10px 0 8px;font-size:14px;white-space:nowrap;text-decoration:none;color:var(--ink-sub);border-bottom:2px solid transparent}
+    .section-nav a:hover,.section-nav a.current{color:var(--muji-red);border-bottom-color:var(--muji-red)}
+    section,.hero{scroll-margin-top:120px}
+    .hero{padding:48px 0 8px}
+    .prof-kicker{display:block;color:var(--muji-red);font-weight:500;font-size:15px}
+    .prof-name{font-size:clamp(32px,6vw,44px);line-height:1.25;margin:4px 0}
+    .prof-name-sub,.prof-name-en{color:var(--ink-light);font-size:15px}
+    .prof-bio{margin:24px 0 18px;font-size:16.5px;line-height:1.9;color:var(--ink-sub)}
+    .tag-list,.course-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .tag-item,.course-pill{font-size:14px;padding:4px 12px;background:var(--surface-warm)}
+    .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+    .stat-item{background:var(--surface);border:1px solid var(--line);padding:14px 18px;text-decoration:none}
+    .stat-item:hover{border-color:var(--muji-red)}
+    .stat-num{display:block;font-family:var(--mono);font-size:28px;color:var(--muji-red);line-height:1.3}
+    .stat-label{font-size:14px;color:var(--ink-sub)}
+    .info-list{background:var(--surface);border:1px solid var(--line);padding:6px 20px}
+    .info-row{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+    .info-row:last-child{border:0}
+    .info-label{font-family:var(--mono);font-size:12px;color:var(--ink-light)}
+    section{padding:64px 0 0}
+    .sec-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px}
+    .sec-title{font-size:23px}
+    .sec-title span{font-family:var(--mono);font-size:14px;color:var(--muji-red);margin-right:10px}
+    .sec-note{font-size:13px;color:var(--ink-light)}
+    .block{margin-bottom:32px}
+    .list-block-title{font-size:16px;font-weight:700;margin-bottom:8px}
+    .card-list,.pub-table{background:var(--surface);border:1px solid var(--line)}
+    .row-item,.entry,.board-row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+    .row-item:last-child,.entry:last-child,.board-row:last-child{border-bottom:0}
+    .row-date,.entry-date{font-family:var(--mono);font-size:13px;color:var(--ink-light);padding-top:2px}
+    .row-main{font-weight:500}
+    .row-sub,.board-excerpt{font-size:14px;color:var(--ink-light)}
+    .year-head{padding:8px 20px;background:var(--surface-warm);font-family:var(--mono);font-weight:500;border-bottom:1px solid var(--line)}
+    .entry{grid-template-columns:90px 1fr}
+    .entry.has-cover{grid-template-columns:90px 1fr 54px}
+    .pub-title{font-size:16px;font-weight:500;line-height:1.6}
+    .entry-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+    .pub-venue{font-size:14px;color:var(--ink-light)}
+    .pub-tag{display:inline-block;font-size:12px;padding:1px 8px;background:var(--surface-warm);color:var(--ink-sub)}
+    .pub-tag.highlight{background:#FBEDED;color:var(--muji-red)}
+    .book-thumb img{width:54px;height:76px;object-fit:cover;border:1px solid var(--line)}
+    .toolbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+    .tabs,.archive-toolbar-right{display:flex;flex-wrap:wrap;gap:6px}
+    .tab{background:var(--surface);border:1px solid var(--line);min-height:40px;padding:6px 14px;font-size:14px;cursor:pointer;color:var(--ink-sub)}
+    .tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+    .search-box{border:1px solid var(--line);background:var(--surface);min-height:40px;padding:8px 12px;font-size:16px;width:260px;max-width:100%}
+    .more-btn{display:block;width:100%;margin-top:10px;min-height:46px;background:var(--surface);border:1px solid var(--ink);cursor:pointer;font-size:14px}
+    .more-btn:hover{background:var(--surface-warm)}
+    .empty{padding:24px;text-align:center;color:var(--ink-light);font-size:14px}
+    .board-row{grid-template-columns:90px 1fr;cursor:pointer}
+    .board-row:hover{background:var(--surface-warm)}
+    .board-title{font-weight:500}
+    .write-link-btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;font-size:14px;border:1px solid var(--muji-red);color:var(--muji-red);text-decoration:none}
+    .archive-guide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px;color:var(--ink-light)}
+    .modal-backdrop{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+    .modal-backdrop.open{display:flex}
+    .modal-card{background:var(--surface);width:100%;max-width:760px;max-height:86vh;display:flex;flex-direction:column}
+    .modal-header,.modal-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
+    .modal-footer{border:0;border-top:1px solid var(--line);font-size:13px}
+    .modal-meta{display:flex;gap:10px;align-items:center}
+    .modal-title{font-size:20px;line-height:1.4}
+    .modal-close{width:36px;height:36px;border:1px solid var(--line);background:var(--bg);cursor:pointer;flex-shrink:0}
+    .modal-body{padding:22px 24px;overflow-y:auto;line-height:1.85}
+    .modal-body p,.modal-body ul,.modal-body ol,.modal-body blockquote{margin-bottom:14px}
+    .modal-body ul,.modal-body ol{padding-left:20px}
+    .modal-body img{max-width:100%;height:auto}
+    .card-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:center;background:var(--surface-warm);padding:32px}
+    .muji-card{aspect-ratio:9/5;background:#fff;border:1px solid var(--line);padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between}
+    .mc-top,.mc-mid{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .mc-univ{font-size:13.5px;font-weight:700}
+    .mc-univ span{display:block;font-size:10px;font-weight:400;color:var(--ink-light)}
+    .mc-dept{text-align:right;font-size:11.5px;color:var(--ink-sub)}
+    .mc-role{font-size:11.5px;color:var(--muji-red)}
+    .mc-name{font-size:22px;font-weight:700;letter-spacing:.1em}
+    .mc-en{font-size:12px;color:var(--ink-sub)}
+    .mc-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line);padding-top:8px;font-size:11.5px;color:var(--ink-sub)}
+    .btn-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .btn-simple{min-height:42px;padding:8px 16px;border:1px solid var(--ink);background:var(--surface);cursor:pointer;font-size:14px}
+    .btn-simple.primary{background:var(--ink);color:#fff}
+    footer{padding:56px 24px;text-align:center;font-size:13px;color:var(--ink-light)}
+    @media(max-width:700px){
+      .wrap,.container{padding:0 14px}
+      .brand-mark{display:none}
+      .brand-title{font-size:13px}
+      .lang-btn{padding:4px 6px;font-size:12px}
+      .hero{padding-top:28px}
+      .hero-stats{grid-template-columns:1fr 1fr}
+      .info-row,.row-item,.entry,.entry.has-cover,.board-row{grid-template-columns:1fr;gap:4px;padding:14px}
+      .card-section{grid-template-columns:1fr;padding:18px}
+      .muji-card{aspect-ratio:auto;min-height:210px;padding:16px}
+      .search-box{width:100%}
+    }
+    .hero-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+    .pixel-art{display:flex;align-items:flex-end;gap:20px}
+    .pixel-art svg{width:96px;height:auto}.pixel-art svg.me{width:250px}
+    @media(max-width:700px){.pixel-art{gap:12px;flex-wrap:wrap;width:100%}.pixel-art svg{width:64px}.pixel-art svg.me{width:100%;max-width:300px}}
+    .sec-title::after{content:"";display:inline-block;width:24px;height:24px;margin-left:10px;vertical-align:-4px;background-size:contain;image-rendering:pixelated}
+    #about .sec-title::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2333527A%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3C/svg%3E")}
+    #grants .sec-title::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3C/svg%3E")}
+    #archive .sec-title::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3C/svg%3E")}
+    #books .sec-title::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239B2C2C%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239B2C2C%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239B2C2C%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239B2C2C%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3C/svg%3E")}
+    #papers .sec-title::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239B2C2C%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239B2C2C%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8B84A%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3C/svg%3E")}
+    #conferences .sec-title::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B8BEC6%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B8BEC6%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B8BEC6%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B8BEC6%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B8BEC6%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B8BEC6%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B8BEC6%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B8BEC6%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3C/svg%3E")}
+    #reviews .sec-title::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3C/svg%3E")}
+    #contact .sec-title::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231C1C1C%22/%3E%3C/svg%3E")}
+    .toggle-btn{display:block;width:100%;min-height:42px;margin-top:8px;background:var(--surface);border:1px solid var(--line);cursor:pointer;font-size:14px;color:var(--ink-sub)}
+    .toggle-btn:hover{border-color:var(--ink)}
+    /* 전체 서체: 본명조 (일본어는 Noto Serif JP) */
+    *, *::before, *::after { font-family: 'Noto Serif KR', 'Noto Serif JP', serif !important; }
+    :lang(ja), :lang(ja) * { font-family: 'Noto Serif JP', 'Noto Serif KR', serif !important; }
+    .font-menu { display: none; }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">MJU</span>
-        <span class="brand-title" id="nav-brand">곽형덕 교수 연구실</span>
-      </a>
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand"><span class="brand-mark">MJU</span><span class="brand-title" id="nav-brand">곽형덕 교수 연구실</span></a>
       <div class="nav-right">
-        <ul class="nav-menu">
-          <li><a href="#about" id="nav-about">소개 · 약력</a></li>
-          <li><a href="#grants" id="nav-grants">연구과제 · 장학 · 수상</a></li>
-          <li><a href="#archive" id="nav-archive">아카이빙</a></li>
-          <li><a href="#books" id="nav-books">저서 · 역서</a></li>
-          <li><a href="#papers" id="nav-papers">학술논문</a></li>
-          <li><a href="#conferences" id="nav-confs">학술활동</a></li>
-          <li><a href="#reviews" id="nav-reviews">비평 · 서평</a></li>
-          <li><a href="#contact" id="nav-contact">명함 · 연락처</a></li>
-        </ul>
-        <div class="lang-switcher" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" data-lang="ko" onclick="setLang('ko')">한국어</button>
-          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-          <button type="button" class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
-        </div>
-      </div>
-    </div>
-    <nav class="mobile-subnav" aria-label="Mobile Section Navigation">
-      <ul class="mobile-subnav-list">
-        <li><a href="#about" id="mnav-about">소개·약력</a></li>
-        <li><a href="#grants" id="mnav-grants">연구과제·장학·수상</a></li>
-        <li><a href="#archive" id="mnav-archive">아카이빙</a></li>
-        <li><a href="#books" id="mnav-books">저서·역서</a></li>
-        <li><a href="#papers" id="mnav-papers">학술논문</a></li>
-        <li><a href="#conferences" id="mnav-confs">학술활동</a></li>
-        <li><a href="#reviews" id="mnav-reviews">비평·서평</a></li>
-        <li><a href="#contact" id="mnav-contact">명함·연락처</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main class="container" id="top">
-    <div class="control-portal">
-      <div class="portal-group">
-        <span class="lang-portal-label">LANGUAGE</span>
-        <div class="lang-portal-links">
-          <a href="#ko" class="portal-btn active" data-lang="ko" onclick="setLang('ko'); return false;">한국어</a>
-          <a href="#en" class="portal-btn" data-lang="en" onclick="setLang('en'); return false;">English</a>
-          <a href="#ja" class="portal-btn" data-lang="ja" onclick="setLang('ja'); return false;">日本語</a>
-        </div>
-      </div>
-
+        <details class="font-menu"><summary aria-label="Font">Aa</summary><div class="font-panel">
       <div class="portal-group">
         <span class="lang-portal-label" id="font-label">FONT / 서체</span>
         <div class="font-portal-links" id="font-switcher">
@@ -1229,46 +167,48 @@
           <button type="button" class="font-btn" data-font="gowun-dodum" style="font-family:'Gowun Dodum', sans-serif;" onclick="setFont('gowun-dodum')">고운돋움</button>
         </div>
       </div>
-    </div>
-
-    <div class="hero">
-      <div class="hero-top">
-        <div>
-          <span class="prof-kicker" id="prof-kicker">명지대학교 인문대학 일어일문학과 교수</span>
-          <h1 class="prof-name" id="prof-name">곽 형 덕</h1>
-          <div class="prof-name-en" id="prof-name-sub">Kwak, HyoungDuck · Ph.D. in Literature</div>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-num">38</span>
-            <span class="stat-label" id="stat-books">저서 · 역서</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num">49</span>
-            <span class="stat-label" id="stat-papers">학술지 논문</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num">52</span>
-            <span class="stat-label" id="stat-confs">학술대회 발표</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num">40</span>
-            <span class="stat-label" id="stat-reviews">비평 · 서평</span>
-          </div>
+        </div></details>
+        <div class="lang-switcher" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="ko" onclick="setLang('ko')">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
         </div>
       </div>
+    </div>
+    <nav class="section-nav"><ul class="wrap">
+      <li><a href="#about" id="nav-about">소개 · 약력</a></li>
+      <li><a href="#grants" id="nav-grants">연구과제 · 장학 · 수상</a></li>
+      <li><a href="#archive" id="nav-archive">아카이빙</a></li>
+      <li><a href="#books" id="nav-books">저서 · 역서</a></li>
+      <li><a href="#papers" id="nav-papers">학술논문</a></li>
+      <li><a href="#conferences" id="nav-confs">학술활동</a></li>
+      <li><a href="#reviews" id="nav-reviews">비평 · 서평</a></li>
+      <li><a href="#contact" id="nav-contact">연락처</a></li>
+    </ul></nav>
+  </header>
 
-      <div class="hero-body">
-        <div>
-          <p class="prof-bio" id="prof-bio"></p>
-          <div class="tag-list" id="hero-tags"></div>
-        </div>
-
+  <main class="container" id="top">
+    <div class="hero">
+      <div class="hero-head">
+      <div>
+      <span class="prof-kicker" id="prof-kicker"></span>
+      <h1 class="prof-name" id="prof-name">곽 형 덕</h1>
+      <div class="prof-name-en" id="prof-name-sub"></div>
+      </div>
+      <div class="pixel-art" aria-hidden="true"><svg class="me" viewBox="0 0 250 142" fill="none" stroke="#2B2422" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 138C10 112 24 101 46 96h34c22 5 36 16 38 42Z" fill="#26344F"/><path d="M45 97c4 16 10 28 18 36 8-8 15-20 18-36Z" fill="#FFFFFF"/><path d="M51 80v17c5 8 19 8 24 0V80" fill="#F6CFAE"/><path d="M45 96l6 24-14-11 5-4-6-6ZM81 96l-6 24 14-11-5-4 6-6Z" fill="#2F3F5E"/><path d="M51 93L63 104L54 112L47 99ZM75 93L63 104L72 112L79 99Z" fill="#FFFFFF" stroke-width="1.800"/><path d="M63 104v24" stroke="#B9B4AE" stroke-width="1.400"/><circle cx="63" cy="111" r="1.500" fill="#6E625C" stroke="none"/><circle cx="63" cy="120" r="1.500" fill="#6E625C" stroke="none"/><ellipse cx="31" cy="58" rx="6" ry="8.5" fill="#F6CFAE"/><ellipse cx="95" cy="58" rx="6" ry="8.5" fill="#F6CFAE"/><path d="M33 48C33 24 47 18 63 18s30 8 30 30c0 14-2 24-8 32-6 8-13 12-22 12s-17-4-23-12c-5-8-7-18-7-32Z" fill="#F6CFAE"/><path d="M32 58C23 30 31 11 55 8c9-5 20-2 22 1 17 2 25 18 18 49-3-4-3-13-6-19-6-4-10-9-13-15-9 12-26 17-40 15-2 6-2 14-4 19Z" fill="#1F1C1D"/><path d="M50 20c10-1 18-5 24-11M42 28c8 0 14-1 20-4" stroke="#55494A" stroke-width="1.8"/><path d="M41 45q8-4 15-1M70 44q8-3 15 1" stroke-width="2.6"/><circle cx="48" cy="56" r="11.5" stroke="#4A2E22" stroke-width="3.6"/><circle cx="78" cy="56" r="11.5" stroke="#4A2E22" stroke-width="3.6"/><path d="M59.5 54q3.5-3 7 0M36.500 53l-5 1M89.500 53l5 1" stroke="#4A2E22" stroke-width="2.6"/><circle cx="49" cy="56" r="2.4" fill="#2B2422" stroke="none"/><circle cx="77" cy="56" r="2.4" fill="#2B2422" stroke="none"/><path d="M63 62q-3 8 2 9" stroke-width="1.6"/><path d="M55 79q8 4 16-1"/><g stroke="#6E625C"><path d="M142 104c20-16 64-14 80 6 10 14 6 26-8 27h-80c-8-6-6-22 8-33Z" fill="#FFFFFF"/><path d="M204 100c10 3 17 9 20 17-8 2-18-3-20-17Z" fill="#D9A06A" stroke="none"/><path d="M196 137c-2-10 6-17 16-13M150 118q5 6 0 12" /><rect x="112" y="127" width="34" height="11" rx="5.500" fill="#FFFFFF"/><rect x="196" y="128" width="28" height="10" rx="5" fill="#FFFFFF"/><path d="M112 80l1-22 18 11q10-3 20 0l18-11 1 22c10 8 9 22 2 27l5 4-8 1 2 7-9-3c-14 8-34 6-44-2l-8 2 3-6-7-3 6-4c-6-9-2-17 10-23Z" fill="#FFFFFF"/><path d="M112 80l1-22 18 11 6 0-2 9c-6-1-15 1-23 2Z" fill="#8B7468" stroke="none"/><path d="M170 80l-1-22-18 11-6 0 2 9c6-1 15 1 23 2Z" fill="#7C6A62" stroke="none"/><path d="M135 70c-10 0-20 4-23 14 8 6 20 6 27-1Z" fill="#DDA064" stroke="none"/><path d="M147 70c10 0 20 4 23 14-8 6-20 6-27-1Z" fill="#DDA064" stroke="none"/><path d="M115 66l8 6M167 66l-8 6" stroke="#E8A9A0" stroke-width="3"/><path d="M122 84l14 4M160 84l-14 4" stroke="#2B2422" stroke-width="2.8"/><path d="M125 87q4 4 8 1M149 88q4 3 8-1" stroke="#9A5A1E" stroke-width="2.4"/><path d="M138 95h6l-3 3Z" fill="#E48C92" stroke="#E48C92"/><path d="M141 98v3m0 0q-3 4-7 3m7-3q3 4 7 3" stroke="#4B403C" stroke-width="1.600"/><path d="M126 99l-22-3M126 103l-21 4M156 99l22-3M156 103l21 4" stroke="#B9AFA9" stroke-width="1.200"/><defs><linearGradient id="tailfur" gradientUnits="userSpaceOnUse" x1="236" y1="104" x2="164" y2="132"><stop offset="0" stop-color="#E8CCA4"/><stop offset=".34" stop-color="#D8C0A0"/><stop offset=".6" stop-color="#ABA29C"/><stop offset=".85" stop-color="#6E686A"/><stop offset="1" stop-color="#575255"/></linearGradient></defs><path d="M208 100C224 96 241 103 244 115Q249 119 244 123Q247 130 239 131Q237 138 227 136Q221 141 212 138C202 141 190 141 180 138Q172 140 168 136Q160 137 157 133Q164 132 163 129Q158 126 164 124Q172 118 184 121C194 118 204 122 214 122C224 121 224 113 208 100Z" fill="url(#tailfur)" stroke="#6E625C" stroke-width="1.8"/><path d="M224 107q12 5 13 14M228 127q-5 5-13 5" stroke="#F6E8D2" stroke-width="1.8"/><path d="M206 132q-10 3-20 0M194 126q-9-1-17 2M184 135q-7 0-12-2" stroke="#4A4548" stroke-width="1.4"/><text x="204" y="85" text-anchor="middle" font-size="7.5" fill="#6E625C" stroke="none" font-family="sans-serif">토토 2015-2025</text></g></svg><svg viewBox="0 0 16 14" shape-rendering="crispEdges"><rect x="5" y="1" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="1" width="1" height="1" fill="#1C1C1C"/><rect x="7" y="1" width="1" height="1" fill="#1C1C1C"/><rect x="8" y="1" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="2" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="2" width="1" height="1" fill="#33527A"/><rect x="7" y="2" width="1" height="1" fill="#33527A"/><rect x="8" y="2" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="3" width="1" height="1" fill="#E8B84A"/><rect x="7" y="3" width="1" height="1" fill="#E8B84A"/><rect x="8" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="4" width="1" height="1" fill="#9B2C2C"/><rect x="3" y="4" width="1" height="1" fill="#9B2C2C"/><rect x="4" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="4" width="1" height="1" fill="#33527A"/><rect x="7" y="4" width="1" height="1" fill="#33527A"/><rect x="8" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="13" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="5" width="1" height="1" fill="#E8B84A"/><rect x="3" y="5" width="1" height="1" fill="#E8B84A"/><rect x="4" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="5" width="1" height="1" fill="#33527A"/><rect x="7" y="5" width="1" height="1" fill="#33527A"/><rect x="8" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="5" width="1" height="1" fill="#4F7A5A"/><rect x="12" y="5" width="1" height="1" fill="#4F7A5A"/><rect x="13" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="15" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="6" width="1" height="1" fill="#9B2C2C"/><rect x="3" y="6" width="1" height="1" fill="#9B2C2C"/><rect x="4" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="6" width="1" height="1" fill="#33527A"/><rect x="7" y="6" width="1" height="1" fill="#33527A"/><rect x="8" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="6" width="1" height="1" fill="#E8B84A"/><rect x="12" y="6" width="1" height="1" fill="#E8B84A"/><rect x="13" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="6" width="1" height="1" fill="#FFF8E7"/><rect x="15" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="7" width="1" height="1" fill="#9B2C2C"/><rect x="3" y="7" width="1" height="1" fill="#9B2C2C"/><rect x="4" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="7" width="1" height="1" fill="#33527A"/><rect x="7" y="7" width="1" height="1" fill="#33527A"/><rect x="8" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="7" width="1" height="1" fill="#4F7A5A"/><rect x="12" y="7" width="1" height="1" fill="#4F7A5A"/><rect x="13" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="7" width="1" height="1" fill="#9B2C2C"/><rect x="15" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="8" width="1" height="1" fill="#9B2C2C"/><rect x="3" y="8" width="1" height="1" fill="#9B2C2C"/><rect x="4" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="8" width="1" height="1" fill="#33527A"/><rect x="7" y="8" width="1" height="1" fill="#33527A"/><rect x="8" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="8" width="1" height="1" fill="#4F7A5A"/><rect x="12" y="8" width="1" height="1" fill="#4F7A5A"/><rect x="13" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="8" width="1" height="1" fill="#9B2C2C"/><rect x="15" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="9" width="1" height="1" fill="#9B2C2C"/><rect x="3" y="9" width="1" height="1" fill="#9B2C2C"/><rect x="4" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="9" width="1" height="1" fill="#33527A"/><rect x="7" y="9" width="1" height="1" fill="#33527A"/><rect x="8" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="9" width="1" height="1" fill="#4F7A5A"/><rect x="12" y="9" width="1" height="1" fill="#4F7A5A"/><rect x="13" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="9" width="1" height="1" fill="#9B2C2C"/><rect x="15" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="10" width="1" height="1" fill="#9B2C2C"/><rect x="3" y="10" width="1" height="1" fill="#9B2C2C"/><rect x="4" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="10" width="1" height="1" fill="#33527A"/><rect x="7" y="10" width="1" height="1" fill="#33527A"/><rect x="8" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="12" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="13" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="10" width="1" height="1" fill="#9B2C2C"/><rect x="15" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="11" width="1" height="1" fill="#E8B84A"/><rect x="3" y="11" width="1" height="1" fill="#E8B84A"/><rect x="4" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="11" width="1" height="1" fill="#E8B84A"/><rect x="7" y="11" width="1" height="1" fill="#E8B84A"/><rect x="8" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="11" width="1" height="1" fill="#E8B84A"/><rect x="12" y="11" width="1" height="1" fill="#E8B84A"/><rect x="13" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="11" width="1" height="1" fill="#FFF8E7"/><rect x="15" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="12" width="1" height="1" fill="#9B2C2C"/><rect x="3" y="12" width="1" height="1" fill="#9B2C2C"/><rect x="4" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="12" width="1" height="1" fill="#33527A"/><rect x="7" y="12" width="1" height="1" fill="#33527A"/><rect x="8" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="12" width="1" height="1" fill="#4F7A5A"/><rect x="12" y="12" width="1" height="1" fill="#4F7A5A"/><rect x="13" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="12" width="1" height="1" fill="#9B2C2C"/><rect x="15" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="0" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="7" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="8" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="9" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="13" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="14" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="15" y="13" width="1" height="1" fill="#1C1C1C"/></svg><svg viewBox="0 0 16 14" shape-rendering="crispEdges"><rect x="7" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="8" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="7" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="7" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="8" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="9" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="7" width="1" height="1" fill="#8C8A85"/><rect x="4" y="7" width="1" height="1" fill="#8C8A85"/><rect x="5" y="7" width="1" height="1" fill="#8C8A85"/><rect x="6" y="7" width="1" height="1" fill="#8C8A85"/><rect x="7" y="7" width="1" height="1" fill="#8C8A85"/><rect x="8" y="7" width="1" height="1" fill="#8C8A85"/><rect x="9" y="7" width="1" height="1" fill="#8C8A85"/><rect x="10" y="7" width="1" height="1" fill="#8C8A85"/><rect x="11" y="7" width="1" height="1" fill="#8C8A85"/><rect x="12" y="7" width="1" height="1" fill="#8C8A85"/><rect x="13" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="8" width="1" height="1" fill="#8C8A85"/><rect x="3" y="8" width="1" height="1" fill="#8C8A85"/><rect x="4" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="8" width="1" height="1" fill="#8C8A85"/><rect x="6" y="8" width="1" height="1" fill="#8C8A85"/><rect x="7" y="8" width="1" height="1" fill="#8C8A85"/><rect x="8" y="8" width="1" height="1" fill="#8C8A85"/><rect x="9" y="8" width="1" height="1" fill="#8C8A85"/><rect x="10" y="8" width="1" height="1" fill="#8C8A85"/><rect x="11" y="8" width="1" height="1" fill="#7F1D1D"/><rect x="12" y="8" width="1" height="1" fill="#8C8A85"/><rect x="13" y="8" width="1" height="1" fill="#8C8A85"/><rect x="14" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="9" width="1" height="1" fill="#8C8A85"/><rect x="3" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="9" width="1" height="1" fill="#8C8A85"/><rect x="7" y="9" width="1" height="1" fill="#8C8A85"/><rect x="8" y="9" width="1" height="1" fill="#8C8A85"/><rect x="9" y="9" width="1" height="1" fill="#8C8A85"/><rect x="10" y="9" width="1" height="1" fill="#E8B84A"/><rect x="11" y="9" width="1" height="1" fill="#8C8A85"/><rect x="12" y="9" width="1" height="1" fill="#8C8A85"/><rect x="13" y="9" width="1" height="1" fill="#33527A"/><rect x="14" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="10" width="1" height="1" fill="#8C8A85"/><rect x="3" y="10" width="1" height="1" fill="#8C8A85"/><rect x="4" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="10" width="1" height="1" fill="#8C8A85"/><rect x="6" y="10" width="1" height="1" fill="#8C8A85"/><rect x="7" y="10" width="1" height="1" fill="#8C8A85"/><rect x="8" y="10" width="1" height="1" fill="#8C8A85"/><rect x="9" y="10" width="1" height="1" fill="#8C8A85"/><rect x="10" y="10" width="1" height="1" fill="#8C8A85"/><rect x="11" y="10" width="1" height="1" fill="#33527A"/><rect x="12" y="10" width="1" height="1" fill="#8C8A85"/><rect x="13" y="10" width="1" height="1" fill="#8C8A85"/><rect x="14" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="11" width="1" height="1" fill="#8C8A85"/><rect x="3" y="11" width="1" height="1" fill="#8C8A85"/><rect x="4" y="11" width="1" height="1" fill="#8C8A85"/><rect x="5" y="11" width="1" height="1" fill="#8C8A85"/><rect x="6" y="11" width="1" height="1" fill="#8C8A85"/><rect x="7" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="8" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="9" y="11" width="1" height="1" fill="#8C8A85"/><rect x="10" y="11" width="1" height="1" fill="#8C8A85"/><rect x="11" y="11" width="1" height="1" fill="#8C8A85"/><rect x="12" y="11" width="1" height="1" fill="#8C8A85"/><rect x="13" y="11" width="1" height="1" fill="#8C8A85"/><rect x="14" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="12" width="1" height="1" fill="#8C8A85"/><rect x="3" y="12" width="1" height="1" fill="#8C8A85"/><rect x="4" y="12" width="1" height="1" fill="#8C8A85"/><rect x="5" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="12" width="1" height="1" fill="#8C8A85"/><rect x="12" y="12" width="1" height="1" fill="#8C8A85"/><rect x="13" y="12" width="1" height="1" fill="#8C8A85"/><rect x="14" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="13" y="13" width="1" height="1" fill="#1C1C1C"/></svg><svg viewBox="0 0 16 15" shape-rendering="crispEdges"><rect x="12" y="1" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="2" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="2" width="1" height="1" fill="#1C1C1C"/><rect x="7" y="2" width="1" height="1" fill="#1C1C1C"/><rect x="8" y="2" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="2" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="2" width="1" height="1" fill="#FFFFFF"/><rect x="13" y="2" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="3" width="1" height="1" fill="#4F7A5A"/><rect x="6" y="3" width="1" height="1" fill="#4F7A5A"/><rect x="7" y="3" width="1" height="1" fill="#4F7A5A"/><rect x="8" y="3" width="1" height="1" fill="#4F7A5A"/><rect x="9" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="3" width="1" height="1" fill="#B8BEC6"/><rect x="13" y="3" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="4" width="1" height="1" fill="#4F7A5A"/><rect x="5" y="4" width="1" height="1" fill="#4F7A5A"/><rect x="6" y="4" width="1" height="1" fill="#4F7A5A"/><rect x="7" y="4" width="1" height="1" fill="#4F7A5A"/><rect x="8" y="4" width="1" height="1" fill="#4F7A5A"/><rect x="9" y="4" width="1" height="1" fill="#4F7A5A"/><rect x="10" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="4" width="1" height="1" fill="#B8BEC6"/><rect x="13" y="4" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="5" width="1" height="1" fill="#4F7A5A"/><rect x="5" y="5" width="1" height="1" fill="#E8B84A"/><rect x="6" y="5" width="1" height="1" fill="#E8B84A"/><rect x="7" y="5" width="1" height="1" fill="#E8B84A"/><rect x="8" y="5" width="1" height="1" fill="#E8B84A"/><rect x="9" y="5" width="1" height="1" fill="#4F7A5A"/><rect x="10" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="5" width="1" height="1" fill="#B8BEC6"/><rect x="13" y="5" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="6" width="1" height="1" fill="#F6CFAE"/><rect x="5" y="6" width="1" height="1" fill="#F6CFAE"/><rect x="6" y="6" width="1" height="1" fill="#F6CFAE"/><rect x="7" y="6" width="1" height="1" fill="#F6CFAE"/><rect x="8" y="6" width="1" height="1" fill="#F6CFAE"/><rect x="9" y="6" width="1" height="1" fill="#F6CFAE"/><rect x="10" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="13" y="6" width="1" height="1" fill="#B8BEC6"/><rect x="14" y="6" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="7" width="1" height="1" fill="#F6CFAE"/><rect x="5" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="7" width="1" height="1" fill="#F6CFAE"/><rect x="7" y="7" width="1" height="1" fill="#F6CFAE"/><rect x="8" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="9" y="7" width="1" height="1" fill="#F6CFAE"/><rect x="11" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="13" y="7" width="1" height="1" fill="#B8BEC6"/><rect x="14" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="15" y="7" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="8" width="1" height="1" fill="#F6CFAE"/><rect x="5" y="8" width="1" height="1" fill="#F6CFAE"/><rect x="6" y="8" width="1" height="1" fill="#F6CFAE"/><rect x="7" y="8" width="1" height="1" fill="#F6CFAE"/><rect x="8" y="8" width="1" height="1" fill="#F6CFAE"/><rect x="9" y="8" width="1" height="1" fill="#F6CFAE"/><rect x="10" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="13" y="8" width="1" height="1" fill="#E8B84A"/><rect x="14" y="8" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="7" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="8" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="9" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="13" y="9" width="1" height="1" fill="#F6CFAE"/><rect x="14" y="9" width="1" height="1" fill="#1C1C1C"/><rect x="0" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="10" width="1" height="1" fill="#33527A"/><rect x="2" y="10" width="1" height="1" fill="#33527A"/><rect x="3" y="10" width="1" height="1" fill="#33527A"/><rect x="4" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="6" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="7" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="8" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="9" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="10" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="11" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="12" y="10" width="1" height="1" fill="#4F7A5A"/><rect x="13" y="10" width="1" height="1" fill="#1C1C1C"/><rect x="0" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="11" width="1" height="1" fill="#33527A"/><rect x="2" y="11" width="1" height="1" fill="#E8B84A"/><rect x="3" y="11" width="1" height="1" fill="#33527A"/><rect x="4" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="11" width="1" height="1" fill="#355741"/><rect x="6" y="11" width="1" height="1" fill="#355741"/><rect x="7" y="11" width="1" height="1" fill="#E8B84A"/><rect x="8" y="11" width="1" height="1" fill="#E8B84A"/><rect x="9" y="11" width="1" height="1" fill="#355741"/><rect x="10" y="11" width="1" height="1" fill="#355741"/><rect x="11" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="12" y="11" width="1" height="1" fill="#1C1C1C"/><rect x="0" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="12" width="1" height="1" fill="#33527A"/><rect x="2" y="12" width="1" height="1" fill="#33527A"/><rect x="3" y="12" width="1" height="1" fill="#33527A"/><rect x="4" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="12" width="1" height="1" fill="#4F7A5A"/><rect x="6" y="12" width="1" height="1" fill="#4F7A5A"/><rect x="7" y="12" width="1" height="1" fill="#4F7A5A"/><rect x="8" y="12" width="1" height="1" fill="#4F7A5A"/><rect x="9" y="12" width="1" height="1" fill="#4F7A5A"/><rect x="10" y="12" width="1" height="1" fill="#4F7A5A"/><rect x="11" y="12" width="1" height="1" fill="#1C1C1C"/><rect x="1" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="2" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="3" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="13" width="1" height="1" fill="#8A5A2B"/><rect x="6" y="13" width="1" height="1" fill="#8A5A2B"/><rect x="7" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="8" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="9" y="13" width="1" height="1" fill="#8A5A2B"/><rect x="10" y="13" width="1" height="1" fill="#8A5A2B"/><rect x="11" y="13" width="1" height="1" fill="#1C1C1C"/><rect x="4" y="14" width="1" height="1" fill="#1C1C1C"/><rect x="5" y="14" width="1" height="1" fill="#1C1C1C"/><rect x="6" y="14" width="1" height="1" fill="#1C1C1C"/><rect x="9" y="14" width="1" height="1" fill="#1C1C1C"/><rect x="10" y="14" width="1" height="1" fill="#1C1C1C"/><rect x="11" y="14" width="1" height="1" fill="#1C1C1C"/></svg></div>
+      </div>
+      <p class="prof-bio" id="prof-bio"></p>
+      <div class="tag-list" id="hero-tags"></div>
+      <div class="hero-stats">
+        <a class="stat-item" href="#books"><span class="stat-num" id="num-books"></span><span class="stat-label" id="stat-books"></span></a>
+        <a class="stat-item" href="#papers"><span class="stat-num" id="num-papers"></span><span class="stat-label" id="stat-papers"></span></a>
+        <a class="stat-item" href="#conferences"><span class="stat-num" id="num-confs"></span><span class="stat-label" id="stat-confs"></span></a>
+        <a class="stat-item" href="#reviews"><span class="stat-num" id="num-reviews"></span><span class="stat-label" id="stat-reviews"></span></a>
+      </div>
         <div class="info-list">
           <div class="info-row">
             <span class="info-label">AFFILIATION</span>
-            <span id="info-affil">명지대학교 인문대학 일어일문학과</span>
+            <span id="info-affil">명지대학교 인문대학 일어일문학전공</span>
           </div>
           <div class="info-row">
             <span class="info-label">OFFICE TEL</span>
@@ -1283,15 +223,6 @@
             <span id="info-campus">서울특별시 서대문구 거북골로 34 인문캠퍼스</span>
           </div>
         </div>
-      </div>
-
-      <div class="courses-box">
-        <div class="courses-head">
-          <span class="courses-kicker">TEACHING</span>
-          <span class="courses-title" id="courses-title">주요 강의 과목</span>
-        </div>
-        <div class="course-pills" id="course-pills"></div>
-      </div>
     </div>
 
     <section id="about">
@@ -1300,17 +231,9 @@
         <span class="sec-note">Education & Academic Career</span>
       </div>
 
-      <div class="two-col">
-        <div>
-          <div class="list-block-title" id="edu-title">학력사항</div>
-          <div id="edu-list"></div>
-        </div>
-
-        <div>
-          <div class="list-block-title" id="career-title">주요 경력</div>
-          <div id="career-list"></div>
-        </div>
-      </div>
+      <div class="block"><div class="list-block-title" id="career-title"></div><div class="card-list" id="career-list"></div></div>
+      <div class="block"><div class="list-block-title" id="edu-title"></div><div class="card-list" id="edu-list"></div></div>
+      <div class="block"><div class="list-block-title" id="courses-title"></div><div class="course-pills" id="course-pills"></div></div>
     </section>
 
     <section id="grants">
@@ -1319,20 +242,9 @@
         <span class="sec-note">Research Grants, Fellowships & Honors</span>
       </div>
 
-      <div class="two-col">
-        <div>
-          <div class="list-block-title" id="grants-title">연구비 수혜 (연구책임자)</div>
-          <div id="grants-list"></div>
-
-          <div class="list-block-title" id="awards-title" style="margin-top:36px;">수상 및 도서 선정</div>
-          <div id="awards-list"></div>
-        </div>
-
-        <div>
-          <div class="list-block-title" id="scholarships-title">장학금 수혜</div>
-          <div id="scholarships-list"></div>
-        </div>
-      </div>
+      <div class="block"><div class="list-block-title" id="grants-title"></div><div class="card-list" id="grants-list"></div></div>
+      <div class="block"><div class="list-block-title" id="awards-title"></div><div class="card-list" id="awards-list"></div></div>
+      <div class="block"><div class="list-block-title" id="scholarships-title"></div><div class="card-list" id="scholarships-list"></div></div>
     </section>
 
     <section id="archive">
@@ -1377,6 +289,7 @@
       </div>
 
       <div class="pub-table" id="book-list"></div>
+      <button type="button" class="more-btn" id="book-more"></button>
     </section>
 
     <section id="papers">
@@ -1396,6 +309,7 @@
       </div>
 
       <div class="pub-table" id="paper-list"></div>
+      <button type="button" class="more-btn" id="paper-more"></button>
     </section>
 
     <section id="conferences">
@@ -1414,6 +328,7 @@
       </div>
 
       <div class="pub-table" id="conf-list"></div>
+      <button type="button" class="more-btn" id="conf-more"></button>
     </section>
 
     <section id="reviews">
@@ -1433,6 +348,7 @@
       </div>
 
       <div class="pub-table" id="review-list"></div>
+      <button type="button" class="more-btn" id="review-more"></button>
     </section>
 
     <section id="contact" style="border-bottom:none;">
@@ -1443,7 +359,7 @@
 
       <div class="card-section">
         <div>
-          <h3 style="font-size:18px; margin-bottom:10px;" id="card-heading">명지대학교 일어일문학과 곽형덕 교수</h3>
+          <h3 style="font-size:18px; margin-bottom:10px;" id="card-heading">명지대학교 일어일문학전공 곽형덕 교수</h3>
           <p style="font-size:14.5px; color:var(--ink-sub); margin-bottom:16px; word-break:keep-all;" id="card-desc"></p>
           <div class="btn-group">
             <button type="button" class="btn-simple primary" id="btn-png" onclick="downloadCard()">명함 PNG 저장</button>
@@ -1458,7 +374,7 @@
               <span>MYONGJI UNIVERSITY</span>
             </div>
             <div class="mc-dept" id="mc-dept">
-              인문대학 일어일문학과<br />
+              인문대학 일어일문학전공<br />
               일본근현대문학 · 비교문학
             </div>
           </div>
@@ -1565,18 +481,18 @@
       });
     }
 
-    new QRCode(document.getElementById("qrcode"), {
+    if (window.QRCode) new QRCode(document.getElementById("qrcode"), {
       text: "mailto:kwak202@gmail.com",
       width: 50,
       height: 50,
       colorDark: "#222222",
       colorLight: "#FFFFFF",
-      correctLevel: QRCode.CorrectLevel.M
+      correctLevel: window.QRCode.CorrectLevel.M
     });
 
     const i18n = {
       ko: {
-        pageTitle: "곽형덕 교수 연구실 | KWAK HYOUNGDUCK — 명지대학교 일어일문학과",
+        pageTitle: "곽형덕 교수 연구실 | KWAK HYOUNGDUCK — 명지대학교 일어일문학전공",
         navBrand: "곽형덕 교수 연구실",
         navAbout: "소개 · 약력",
         navGrants: "연구과제 · 장학 · 수상",
@@ -1585,17 +501,16 @@
         navPapers: "학술논문",
         navConfs: "학술활동",
         navReviews: "비평 · 서평",
-        navContact: "명함 · 연락처",
-        kicker: "명지대학교 인문대학 일어일문학과 교수",
+        navContact: "연락처",
+        kicker: "명지대학교 인문대학 일어일문학전공 교수",
         nameMain: "곽 형 덕",
         nameSub: "Kwak, HyoungDuck · Ph.D. in Literature",
-        statBooks: "저서 · 역서",
+        statBooks: "저서 · 역서", statReviews: "비평 · 서평", moreBtn: "더 보기", lessBtn: "접기",
         statPapers: "학술지 논문",
         statConfs: "학술대회 발표",
-        statReviews: "비평 · 서평",
         bio: "일본근현대문학 및 동아시아 비교문학을 연구한다. 식민지기 한일 문학의 교차, 재일조선인 디아스포라 문학(김사량·김시종·김석범), 전후 오키나와 마이너리티 문학, 그리고 냉전기 아시아·아프리카 작가회의의 문학적 연대를 주요 연구 주제로 삼고 있다. 나아가 일본 애니메이션과 게임 등 현대 대중서사 영역으로 시야를 넓혀 관련 강의와 연구를 병행하고 있다.",
         tags: ["#일본근현대문학", "#비교문학", "#재일조선인문학", "#오키나와·마이너리티문학", "#일본애니메이션·게임"],
-        affil: "명지대학교 인문대학 일어일문학과",
+        affil: "명지대학교 인문대학 일어일문학전공",
         campus: "서울특별시 서대문구 거북골로 34 인문캠퍼스",
         coursesTitle: "주요 강의 과목",
         courses: ["일문학의이해", "일본의근현대문학", "일본애니메이션의이해", "일본의근현대역사", "일본지역학세미나", "일한번역입문"],
@@ -1643,18 +558,18 @@
         rtabEtc: "탐방 · 특집 · 서문",
         rSearch: "제목 또는 매체명 검색",
         sec08: "<span>08</span>디지털 명함 · 연락처",
-        cardHeading: "명지대학교 일어일문학과 곽형덕 교수",
+        cardHeading: "명지대학교 일어일문학전공 곽형덕 교수",
         cardDesc: "학술 교류, 강의·심포지엄 초청 및 연구 문의는 연구실 전화 또는 이메일로 연락해 주시기 바랍니다. 우측 디지털 명함을 이미지(PNG)로 저장하거나 연락처를 복사해 사용하실 수 있습니다.",
         btnPng: "명함 PNG 저장",
         btnCopy: "연락처 텍스트 복사",
         mcUniv: "명지대학교<span>MYONGJI UNIVERSITY</span>",
-        mcDept: "인문대학 일어일문학과<br />일본근현대문학 · 비교문학",
+        mcDept: "인문대학 일어일문학전공<br />일본근현대문학 · 비교문학",
         mcRole: "교수 · 문학박사",
         mcName: "곽 형 덕",
         mcEn: "Kwak, HyoungDuck",
         mcAddr: "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스",
         pngFile: "명지대_곽형덕교수_명함.png",
-        copyText: "[명지대학교 일어일문학과] 곽형덕 교수 (Kwak, HyoungDuck)\nTel: 02-300-0564 | Email: kwak202@gmail.com\n주소: 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스",
+        copyText: "[명지대학교 일어일문학전공] 곽형덕 교수 (Kwak, HyoungDuck)\nTel: 02-300-0564 | Email: kwak202@gmail.com\n주소: 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스",
         copyAlert: "연락처가 복사되었습니다.",
         noResult: "검색 결과가 없습니다.",
         countFmt: (shown, total) => `표시 ${shown}편 / 전체 ${total}편`,
@@ -1664,7 +579,7 @@
         reviewLabel: { "서평": "서평", "기고": "기고", "탐방": "탐방", "특집원고": "특집원고", "서문": "서문", "연재": "연재" }
       },
       en: {
-        pageTitle: "Prof. Kwak, HyoungDuck | Dept. of Japanese Language & Literature, Myongji Univ.",
+        pageTitle: "Prof. Kwak, HyoungDuck | Major in Japanese Language & Literature, Myongji Univ.",
         navBrand: "Prof. Kwak's Lab",
         navAbout: "Profile · Career",
         navGrants: "Grants · Fellowships",
@@ -1674,16 +589,15 @@
         navConfs: "Conferences",
         navReviews: "Criticism · Reviews",
         navContact: "Card · Contact",
-        kicker: "Professor, Dept. of Japanese Language & Literature, Myongji University",
+        kicker: "Professor, Major in Japanese Language & Literature, Myongji University",
         nameMain: "Kwak, HyoungDuck",
         nameSub: "곽형덕 · 郭炯徳 · Ph.D. in Literature",
-        statBooks: "Books & Trans.",
+        statBooks: "Books & Trans.", statReviews: "Criticism & Reviews", moreBtn: "Show more", lessBtn: "Show less",
         statPapers: "Journal Papers",
         statConfs: "Presentations",
-        statReviews: "Reviews & Essays",
         bio: "Researches modern and contemporary Japanese literature and East Asian comparative literature. His primary research areas include literary intersections between Korea and Japan during the colonial period, Zainichi Korean diaspora literature (Kim Sa-ryang, Kim Si-jong, Kim Sok-pom), postwar Okinawan minority literature, and Cold War literary solidarity within the Afro-Asian Writers' Association. He has also expanded his teaching and research into contemporary popular narratives such as Japanese animation and video games.",
         tags: ["#ModernJapaneseLiterature", "#ComparativeLiterature", "#ZainichiLiterature", "#OkinawaMinorityLit", "#JapaneseAnimeAndGames"],
-        affil: "Dept. of Japanese Language & Literature, College of Humanities, Myongji University",
+        affil: "Major in Japanese Language & Literature, College of Humanities, Myongji University",
         campus: "34 Geobukgol-ro, Seodaemun-gu, Seoul (Humanities Campus)",
         coursesTitle: "Courses Taught",
         courses: ["Understanding Japanese Literature", "Modern & Contemporary Japanese Literature", "Understanding Japanese Animation", "Modern & Contemporary Japanese History", "Seminar in Japanese Area Studies", "Introduction to Japanese-Korean Translation"],
@@ -1736,13 +650,13 @@
         btnPng: "Save Card (PNG)",
         btnCopy: "Copy Contact Info",
         mcUniv: "MYONGJI UNIVERSITY<span>명지대학교</span>",
-        mcDept: "Dept. of Japanese Language & Literature<br />Modern Japanese & Comparative Lit.",
+        mcDept: "Major in Japanese Language & Literature<br />Modern Japanese & Comparative Lit.",
         mcRole: "Professor · Ph.D.",
         mcName: "Kwak, HyoungDuck",
         mcEn: "곽형덕 · 郭炯徳",
         mcAddr: "34 Geobukgol-ro, Seodaemun-gu, Seoul, Republic of Korea",
         pngFile: "MJU_Prof_Kwak_HyoungDuck_Card.png",
-        copyText: "[Myongji University, Dept. of Japanese Language & Literature] Prof. Kwak, HyoungDuck\nTel: +82-2-300-0564 | Email: kwak202@gmail.com\nAddress: 34 Geobukgol-ro, Seodaemun-gu, Seoul, Korea",
+        copyText: "[Myongji University, Major in Japanese Language & Literature] Prof. Kwak, HyoungDuck\nTel: +82-2-300-0564 | Email: kwak202@gmail.com\nAddress: 34 Geobukgol-ro, Seodaemun-gu, Seoul, Korea",
         copyAlert: "Contact details copied to clipboard.",
         noResult: "No matching records found.",
         countFmt: (shown, total) => `Showing ${shown} of ${total}`,
@@ -1752,7 +666,7 @@
         reviewLabel: { "서평": "Review", "기고": "Essay", "탐방": "Interview", "특집원고": "Feature", "서문": "Preface", "연재": "Series" }
       },
       ja: {
-        pageTitle: "郭炯徳 教授 研究室 | KWAK HYOUNGDUCK — 明知大学校 日語日文学科",
+        pageTitle: "郭炯徳 教授 研究室 | KWAK HYOUNGDUCK — 明知大学校 日語日文学専攻",
         navBrand: "郭炯徳 教授 研究室",
         navAbout: "紹介 · 略歴",
         navGrants: "研究課題 · 奨学 · 受賞",
@@ -1762,16 +676,15 @@
         navConfs: "学会発表",
         navReviews: "批評 · 書評",
         navContact: "名刺 · 連絡先",
-        kicker: "明知大学校 人文大学 日語日文学科 教授",
+        kicker: "明知大学校 人文大学 日語日文学専攻 教授",
         nameMain: "郭 炯 徳",
         nameSub: "Kwak, HyoungDuck · 文学博士",
-        statBooks: "著書 · 訳書",
+        statBooks: "著書 · 訳書", statReviews: "批評 · 書評", moreBtn: "もっと見る", lessBtn: "閉じる",
         statPapers: "学術誌論文",
         statConfs: "学会発表",
-        statReviews: "批評 · 書評",
         bio: "日本近現代文学および東アジア比較文学を研究している。植民地期における韓日文学の交差、在日朝鮮人ディアスポラ文学（金史良・金時鍾・金石範）、戦後沖縄のマイノリティ文学、そして冷戦期のアジア・アフリカ作家会議の文学的連帯を主な研究テーマとしている。さらに、日本のアニメーションやゲームなど現代大衆物語の領域へと視野を広げ、関連する講義と研究を並行して行っている。",
         tags: ["#日本近現代文学", "#比較文学", "#在日朝鮮人文学", "#沖縄・マイノリティ文学", "#日本アニメ・ゲーム"],
-        affil: "明知大学校 人文大学 日語日文学科",
+        affil: "明知大学校 人文大学 日語日文学専攻",
         campus: "ソウル特別市 西大門区 コブッコル路 34 人文キャンパス",
         coursesTitle: "主な担当講義科目",
         courses: ["日文学の理解", "日本の近現代文学", "日本アニメーションの理解", "日本の近現代歴史", "日本地域学セミナー", "日韓翻訳入門"],
@@ -1819,18 +732,18 @@
         rtabEtc: "探訪 · 特集 · 序文",
         rSearch: "タイトルまたは媒体名で検索",
         sec08: "<span>08</span>デジタル名刺 · 連絡先",
-        cardHeading: "明知大学校 日語日文学科 郭炯徳 教授",
+        cardHeading: "明知大学校 日語日文学専攻 郭炯徳 教授",
         cardDesc: "学術交流、講義・シンポジウムのご依頼および研究に関するお問い合わせは、研究室の電話またはメールにてご連絡ください。右側のデジタル名刺をPNG画像として保存したり、連絡先テキストをコピーしてご利用いただけます。",
         btnPng: "名刺 PNG 保存",
         btnCopy: "連絡先テキストをコピー",
         mcUniv: "明知大学校<span>MYONGJI UNIVERSITY</span>",
-        mcDept: "人文大学 日語日文学科<br />日本近現代文学 · 比較文学",
+        mcDept: "人文大学 日語日文学専攻<br />日本近現代文学 · 比較文学",
         mcRole: "教授 · 文学博士",
         mcName: "郭 炯 徳",
         mcEn: "Kwak, HyoungDuck",
         mcAddr: "ソウル特別市 西大門区 コブッコル路 34 明知大学校 人文キャンパス",
         pngFile: "明知大学校_郭炯徳教授_名刺.png",
-        copyText: "【明知大学校 日語日文学科】郭炯徳 教授 (Kwak, HyoungDuck)\nTel: +82-2-300-0564 | Email: kwak202@gmail.com\n住所: ソウル特別市 西大門区 コブッコル路 34 明知大学校 人文キャンパス",
+        copyText: "【明知大学校 日語日文学専攻】郭炯徳 教授 (Kwak, HyoungDuck)\nTel: +82-2-300-0564 | Email: kwak202@gmail.com\n住所: ソウル特別市 西大門区 コブッコル路 34 明知大学校 人文キャンパス",
         copyAlert: "連絡先がコピーされました。",
         noResult: "検索結果がありません。",
         countFmt: (shown, total) => `表示 ${shown}件 / 全 ${total}件`,
@@ -1862,18 +775,18 @@
       },
       {
         date: "2004.02",
-        ko: { main: "명지대학교 문예창작과 학사", sub: "한국문학 및 일본문학" },
-        en: { main: "B.A. in Creative Writing, Myongji University", sub: "Korean Literature & Japanese Literature" },
-        ja: { main: "明知大学校 文芸創作学科 学士", sub: "韓国文学および日本文学" }
+        ko: { main: "명지대학교 문예창작과 학사", sub: "소설 창작" },
+        en: { main: "B.A. in Creative Writing, Myongji University", sub: "Fiction Writing" },
+        ja: { main: "明知大学校 文芸創作学科 学士", sub: "小説創作" }
       }
     ];
 
     const careerData = [
       {
         date: { ko: "2018~현재", en: "2018–Present", ja: "2018〜現在" },
-        ko: { main: "명지대학교 인문대학 일어일문학과 교수", sub: "일본근현대문학·일본애니메이션·식민지문학 강의 및 연구" },
-        en: { main: "Professor, Dept. of Japanese Language & Literature, Myongji University", sub: "Teaching & Research in Modern Japanese Lit., Animation & Colonial Lit." },
-        ja: { main: "明知大学校 人文大学 日語日文学科 教授", sub: "日本近現代文学・日本アニメーション・植民地文学の講義および研究" }
+        ko: { main: "명지대학교 인문대학 일어일문학전공 교수", sub: "일본근현대문학·일본애니메이션·식민지문학 강의 및 연구" },
+        en: { main: "Professor, Major in Japanese Language & Literature, Myongji University", sub: "Teaching & Research in Modern Japanese Lit., Animation & Colonial Lit." },
+        ja: { main: "明知大学校 人文大学 日語日文学専攻 教授", sub: "日本近現代文学・日本アニメーション・植民地文学の講義および研究" }
       },
       {
         date: "2024.09–25.08",
@@ -2293,18 +1206,16 @@
       });
 
       document.getElementById("archive-count").textContent = t.countFmt(list.length, archivePosts.length);
-      document.getElementById("archive-list").innerHTML = list.map((post, idx) => `
-        <div class="board-row" onclick="openArchiveModal('${post.id}')">
-          <div class="pub-num">${padNum(idx + 1)}</div>
-          <div class="pub-year">${post.date}</div>
-          <div><span class="pub-tag ${post.category === '비평' ? 'highlight' : ''}">${t.aCatLabel[post.category] || post.category}</span></div>
-          <div class="board-title-wrap">
+      document.getElementById("archive-list").innerHTML = list.map(post => `
+        <div class="board-row" role="button" tabindex="0" onclick="openArchiveModal('${post.id}')" onkeydown="if(event.key==='Enter')this.click()">
+          <div class="entry-date">${post.date}</div>
+          <div>
+            <span class="pub-tag ${post.category === '비평' ? 'highlight' : ''}">${t.aCatLabel[post.category] || post.category}</span>
             <div class="board-title">${escapeHtml(post.title)}</div>
             ${post.excerpt ? `<div class="board-excerpt">${escapeHtml(post.excerpt)}</div>` : ""}
           </div>
-          <div class="board-action">${t.aReadMore}</div>
         </div>
-      `).join("") || `<div style="padding:24px; text-align:center; color:var(--ink-light); font-size:13px;">${t.noResult}</div>`;
+      `).join("") || `<div class="empty">${t.noResult}</div>`;
     }
 
     function escapeHtml(str) {
@@ -2343,6 +1254,26 @@
       return String(n).padStart(2, '0');
     }
 
+    // 처음에 보여줄 개수. 나머지는 "더 보기"로 펼친다.
+    const SHORT = { "career-list": 3, "edu-list": 2, "grants-list": 3, "scholarships-list": 2 };
+    const opened = {};
+
+    function applyShort(id) {
+      const list = document.getElementById(id), t = i18n[currentLang];
+      const rows = [...list.children];
+      rows.forEach((row, i) => row.style.display = !opened[id] && i >= SHORT[id] ? "none" : "");
+      let btn = document.getElementById(id + "-toggle");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button"; btn.id = id + "-toggle"; btn.className = "toggle-btn";
+        btn.addEventListener("click", () => { opened[id] = !opened[id]; applyShort(id); });
+        list.after(btn);
+      }
+      btn.hidden = rows.length <= SHORT[id];
+      btn.setAttribute("aria-expanded", !!opened[id]);
+      btn.textContent = opened[id] ? `${t.lessBtn} ▲` : `${t.moreBtn} (${rows.length - SHORT[id]}) ▼`;
+    }
+
     function renderStaticLists(lang) {
       const renderRows = (arr) => arr.map(item => {
         const d = typeof item.date === 'string' ? item.date : item.date[lang];
@@ -2362,94 +1293,63 @@
       document.getElementById("grants-list").innerHTML = renderRows(grantsData);
       document.getElementById("scholarships-list").innerHTML = renderRows(scholarshipsData);
       document.getElementById("awards-list").innerHTML = renderRows(awardsData);
+      Object.keys(SHORT).forEach(applyShort);
     }
 
-    function renderBookThumb(b) {
-      const isAuthored = b.type === '저서';
-      const fallbackHtml = `<div class="book-thumb-placeholder ${isAuthored ? 'authored' : ''}">${isAuthored ? 'BOOK' : 'TRANS'}</div>`;
-      if (b.cover) {
-        return `<div class="book-thumb"><img src="${b.cover}" alt="${escapeHtml(b.title[currentLang])}" onerror="this.outerHTML='${fallbackHtml.replace(/'/g, "\\'")}'" /></div>`;
-      }
-      return `<div class="book-thumb">${fallbackHtml}</div>`;
+    // 목록은 처음 10건만 보여주고 "더 보기"로 늘린다. 연도별로 묶어 표시한다.
+    const PAGE = 10;
+    const limits = { book: PAGE, paper: PAGE, conf: PAGE, review: PAGE };
+
+    function renderList(key, list, total, toEntry) {
+      const t = i18n[currentLang];
+      let lastYear = "";
+      const html = list.slice(0, limits[key]).map(item => {
+        const year = item.year.slice(0, 4);
+        const head = year !== lastYear ? `<div class="year-head">${year}</div>` : "";
+        lastYear = year;
+        const e = toEntry(item);
+        return `${head}
+          <div class="entry ${e.cover ? "has-cover" : ""}">
+            <div class="entry-date">${item.year}</div>
+            <div>
+              <div class="pub-title">${e.title}</div>
+              <div class="entry-meta"><span class="pub-tag ${e.highlight ? "highlight" : ""}">${e.tag}</span><span class="pub-venue">${e.venue}</span></div>
+            </div>
+            ${e.cover ? `<div class="book-thumb"><img src="${e.cover}" alt="" onerror="this.parentNode.remove()" /></div>` : ""}
+          </div>`;
+      }).join("");
+      document.getElementById(key + "-count").textContent = t.countFmt(Math.min(list.length, limits[key]), total);
+      document.getElementById(key + "-list").innerHTML = html || `<div class="empty">${t.noResult}</div>`;
+      const more = document.getElementById(key + "-more");
+      more.hidden = list.length <= limits[key];
+      more.style.display = more.hidden ? "none" : "";
+      more.textContent = `${t.moreBtn} (${list.length - limits[key]})`;
     }
+
+    const matches = (q, ...fields) => fields.some(f => f.toLowerCase().includes(q.toLowerCase()));
 
     function renderBooks(filter = "all", query = "") {
       const t = i18n[currentLang];
-      const q = query.toLowerCase();
-      const list = books.filter(b => {
-        const titleStr = b.title[currentLang].toLowerCase();
-        const koStr = b.title.ko.toLowerCase();
-        return (filter === "all" || b.type === filter) && (titleStr.includes(q) || koStr.includes(q) || b.pub.toLowerCase().includes(q));
-      });
-      document.getElementById("book-count").textContent = t.countFmt(list.length, books.length);
-      document.getElementById("book-list").innerHTML = list.map((b, idx) => `
-        <div class="book-row">
-          <div class="pub-num">${padNum(idx + 1)}</div>
-          <div class="pub-year">${b.year}</div>
-          ${renderBookThumb(b)}
-          <div><span class="pub-tag ${b.type === '저서' ? 'highlight' : ''}">${t.bookTypeLabel[b.type]}</span></div>
-          <div class="pub-title">${b.title[currentLang]}</div>
-          <div class="pub-venue">${b.pub}</div>
-        </div>
-      `).join("") || `<div style="padding:24px; text-align:center; color:var(--ink-light); font-size:13px;">${t.noResult}</div>`;
+      const list = books.filter(b => (filter === "all" || b.type === filter) && matches(query, b.title[currentLang], b.title.ko, b.pub));
+      renderList("book", list, books.length, b => ({ title: b.title[currentLang], tag: t.bookTypeLabel[b.type], highlight: b.type === "저서", venue: b.pub, cover: b.cover }));
     }
 
     function renderPapers(filter = "all", query = "") {
       const t = i18n[currentLang];
-      const q = query.toLowerCase();
-      const list = papers.filter(p => {
-        const titleStr = p.title[currentLang].toLowerCase();
-        const koStr = p.title.ko.toLowerCase();
-        return (filter === "all" || p.group === filter) && (titleStr.includes(q) || koStr.includes(q) || p.journal.toLowerCase().includes(q));
-      });
-      document.getElementById("paper-count").textContent = t.countFmt(list.length, papers.length);
-      document.getElementById("paper-list").innerHTML = list.map((p, idx) => `
-        <div class="pub-row">
-          <div class="pub-num">${padNum(idx + 1)}</div>
-          <div class="pub-year">${p.year}</div>
-          <div><span class="pub-tag ${p.isScopus ? 'highlight' : ''}">${t.paperLabel[p.label]}</span></div>
-          <div class="pub-title">${p.title[currentLang]}</div>
-          <div class="pub-venue">${p.journal}</div>
-        </div>
-      `).join("") || `<div style="padding:24px; text-align:center; color:var(--ink-light); font-size:13px;">${t.noResult}</div>`;
+      const list = papers.filter(p => (filter === "all" || p.group === filter) && matches(query, p.title[currentLang], p.title.ko, p.journal));
+      renderList("paper", list, papers.length, p => ({ title: p.title[currentLang], tag: t.paperLabel[p.label], highlight: p.isScopus, venue: p.journal }));
     }
 
     function renderConfs(filter = "all", query = "") {
       const t = i18n[currentLang];
-      const q = query.toLowerCase();
-      const list = conferences.filter(c => {
-        const titleStr = c.title[currentLang].toLowerCase();
-        const koStr = c.title.ko.toLowerCase();
-        return (filter === "all" || c.scope === filter) && (titleStr.includes(q) || koStr.includes(q) || c.event.toLowerCase().includes(q));
-      });
-      document.getElementById("conf-count").textContent = t.countFmt(list.length, conferences.length);
-      document.getElementById("conf-list").innerHTML = list.map((c, idx) => `
-        <div class="pub-row">
-          <div class="pub-num">${padNum(idx + 1)}</div>
-          <div class="pub-year">${c.year}</div>
-          <div><span class="pub-tag ${c.scope === '국외' ? 'highlight' : ''}">${t.confScopeLabel[c.scope]}</span></div>
-          <div class="pub-title">${c.title[currentLang]}</div>
-          <div class="pub-venue">${c.event}</div>
-        </div>
-      `).join("") || `<div style="padding:24px; text-align:center; color:var(--ink-light); font-size:13px;">${t.noResult}</div>`;
+      const list = conferences.filter(c => (filter === "all" || c.scope === filter) && matches(query, c.title[currentLang], c.title.ko, c.event));
+      renderList("conf", list, conferences.length, c => ({ title: c.title[currentLang], tag: t.confScopeLabel[c.scope], highlight: c.scope === "국외", venue: c.event }));
     }
 
     function renderReviews(filter = "all", query = "") {
       const t = i18n[currentLang];
-      const q = query.toLowerCase();
-      const list = reviews.filter(r => {
-        return (filter === "all" || r.group === filter) && (r.title.toLowerCase().includes(q) || r.outlet.toLowerCase().includes(q));
-      });
-      document.getElementById("review-count").textContent = t.countFmt(list.length, reviews.length);
-      document.getElementById("review-list").innerHTML = list.map((r, idx) => `
-        <div class="pub-row">
-          <div class="pub-num">${padNum(idx + 1)}</div>
-          <div class="pub-year">${r.year}</div>
-          <div><span class="pub-tag ${r.group === '서평' ? 'highlight' : ''}">${t.reviewLabel[r.label] || r.label}</span></div>
-          <div class="pub-title">${escapeHtml(r.title)}</div>
-          <div class="pub-venue">${escapeHtml(r.outlet)}</div>
-        </div>
-      `).join("") || `<div style="padding:24px; text-align:center; color:var(--ink-light); font-size:13px;">${t.noResult}</div>`;
+      const list = reviews.filter(r => (filter === "all" || r.group === filter) && matches(query, r.title, r.outlet));
+      renderList("review", list, reviews.length, r => ({ title: escapeHtml(r.title), tag: t.reviewLabel[r.label] || r.label, highlight: r.group === "서평", venue: escapeHtml(r.outlet) }));
     }
 
     let bFilter = "all", pFilter = "all", cFilter = "all", aFilter = "all", rFilter = "all";
@@ -2458,8 +1358,8 @@
       if (!i18n[lang]) lang = "ko";
       currentLang = lang;
       document.documentElement.lang = lang;
-      if (window.location.hash !== '#' + lang) {
-        history.replaceState(null, '', '#' + lang);
+      if (['', '#ko', '#en', '#ja'].includes(window.location.hash) && window.location.hash !== '#' + lang) {
+        try { history.replaceState(null, '', '#' + lang); } catch (e) {}
       }
 
       document.querySelectorAll('.lang-btn, .portal-btn').forEach(btn => {
@@ -2485,15 +1385,6 @@
       document.getElementById("nav-reviews").textContent = t.navReviews;
       document.getElementById("nav-contact").textContent = t.navContact;
 
-      document.getElementById("mnav-about").textContent = t.navAbout;
-      document.getElementById("mnav-grants").textContent = t.navGrants;
-      document.getElementById("mnav-archive").textContent = t.navArchive;
-      document.getElementById("mnav-books").textContent = t.navBooks;
-      document.getElementById("mnav-papers").textContent = t.navPapers;
-      document.getElementById("mnav-confs").textContent = t.navConfs;
-      document.getElementById("mnav-reviews").textContent = t.navReviews;
-      document.getElementById("mnav-contact").textContent = t.navContact;
-
       document.getElementById("prof-kicker").textContent = t.kicker;
       document.getElementById("prof-name").textContent = t.nameMain;
       document.getElementById("prof-name-sub").textContent = t.nameSub;
@@ -2510,7 +1401,7 @@
       document.getElementById("courses-title").textContent = t.coursesTitle;
       document.getElementById("course-pills").innerHTML =
         t.courses.map(c => `<span class="course-pill">${c}</span>`).join("") +
-        `<span class="course-pill etc">etc.</span>`;
+        `<span class="course-pill">etc.</span>`;
 
       document.getElementById("sec01-title").innerHTML = t.sec01;
       document.getElementById("edu-title").textContent = t.eduTitle;
@@ -2631,6 +1522,38 @@
     }));
     document.getElementById("archive-search").addEventListener("input", e => renderArchive(aFilter, e.target.value));
 
+    // 전체 건수는 실제 데이터에서 계산
+    const totals = { books: books.length, papers: papers.length, confs: conferences.length, reviews: reviews.length };
+    Object.entries(totals).forEach(([k, n]) => document.getElementById("num-" + k).textContent = n);
+    Object.values(i18n).forEach(t => {
+      [["btabAll", "books"], ["ptabAll", "papers"], ["ctabAll", "confs"], ["rtabAll", "reviews"]].forEach(([key, k]) => t[key] = t[key].replace(/\(\d+\)/, `(${totals[k]})`));
+    });
+
+    [["book", () => renderBooks(bFilter, document.getElementById("book-search").value)],
+     ["paper", () => renderPapers(pFilter, document.getElementById("paper-search").value)],
+     ["conf", () => renderConfs(cFilter, document.getElementById("conf-search").value)],
+     ["review", () => renderReviews(rFilter, document.getElementById("review-search").value)]].forEach(([key, render]) => {
+      document.getElementById(key + "-more").addEventListener("click", () => { limits[key] += 20; render(); });
+      // 필터나 검색어가 바뀌면 다시 처음 10건부터
+      const reset = () => { limits[key] = PAGE; render(); };
+      document.querySelectorAll(`#${key}-tabs .tab`).forEach(b => b.addEventListener("click", reset));
+      document.getElementById(key + "-search").addEventListener("input", reset);
+    });
+
+    // 현재 보고 있는 섹션을 메뉴에 표시
+    const navLinks = [...document.querySelectorAll(".section-nav a")];
+    window.addEventListener("scroll", () => {
+      const cur = navLinks.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < 160).pop();
+      navLinks.forEach(a => a.classList.toggle("current", a === cur));
+    }, { passive: true });
+
+    document.querySelectorAll('a.stat-item, .section-nav a, a.brand').forEach(a => a.addEventListener("click", e => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }));
+
     window.addEventListener("hashchange", () => {
       const h = window.location.hash.replace('#', '');
       if (['ko', 'en', 'ja'].includes(h) && h !== currentLang) {
@@ -2640,7 +1563,7 @@
 
     try {
       const savedFont = localStorage.getItem("kwak_lab_font");
-      if (savedFont && fontMap[savedFont]) setFont(savedFont);
+      setFont("noto-serif");
     } catch (e) {}
 
     const initialHash = window.location.hash.replace('#', '');
